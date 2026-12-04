@@ -1,0 +1,59 @@
+# Complete Hire Pro v5 – ഓൺലൈൻ പതിപ്പ്
+Cloudflare Worker + Google Cloud Storage. ഡാറ്റ Google bucket-ൽ; ഫോൺ/കമ്പ്യൂട്ടറിൽ ഓഫ്‌ലൈനായും പ്രവർത്തിക്കും.
+
+## 0. ആദ്യം (വളരെ പ്രധാനം – ഡാറ്റ നഷ്ടപ്പെടാതിരിക്കാൻ)
+പഴയ v4 ആപ്പ് ഏത് ബ്രൗസറിലാണോ ഉപയോഗിച്ചത്, അവിടെ തുറന്ന്
+**Settings → 📦 Download Full Backup (.json)** അമർത്തി ഫയൽ സേവ് ചെയ്യുക.
+ആ ഫയൽ ഒരു സുരക്ഷിത സ്ഥലത്തും (Google Drive/ഇമെയിൽ) കോപ്പി വയ്ക്കുക.
+പഴയ ഫയൽ/ബ്രൗസർ ഡാറ്റ ഒന്നും ഡിലീറ്റ് ചെയ്യരുത്.
+
+## 1. Google Cloud Storage
+1. console.cloud.google.com → project തിരഞ്ഞെടുക്കുക/ഉണ്ടാക്കുക (billing ഓൺ ആക്കണം).
+2. **Cloud Storage → Buckets → Create**
+   - പേര്: ഉദാ. `completehire-data-xxxx` (ലോകത്ത് unique ആയിരിക്കണം)
+   - Region: ഉദാ. `australia-southeast1` (Sydney) / `australia-southeast2` (Melbourne)
+   - Access control: **Uniform**, **Public access prevention: Enforced**
+   - Protection: **Object versioning ON** (അബദ്ധത്തിൽ മായ്ച്ചാലും തിരിച്ചെടുക്കാം)
+3. **IAM & Admin → Service Accounts → Create** (പേര്: `completehire-worker`, roles ഒന്നും project-ൽ കൊടുക്കേണ്ട).
+4. ആ bucket-ൽ → **Permissions → Grant access** → ഈ service account → role **Storage Object User** (ഈ bucket-ന് മാത്രം).
+5. Service account → **Keys → Add key → JSON** → ഫയൽ ഡൗൺലോഡ് ചെയ്യുക (ഇത് രഹസ്യം; ആർക്കും കൊടുക്കരുത്).
+
+## 2. Cloudflare-ൽ deploy ചെയ്യൽ
+Node.js 18+ ഉള്ള കമ്പ്യൂട്ടറിൽ, ഈ ഫോൾഡറിൽ:
+```
+npm install
+npx wrangler login
+```
+`wrangler.toml` തുറന്ന് `GCS_BUCKET` നിങ്ങളുടെ bucket പേരാക്കുക. പിന്നെ:
+```
+npx wrangler secret put ACCESS_KEY
+```
+(ആപ്പിൽ കയറാനുള്ള പാസ്‌വേഡ് – ദൈർഘ്യമുള്ളത് നൽകുക)
+```
+npx wrangler secret put GCP_SERVICE_ACCOUNT_JSON
+```
+(ഡൗൺലോഡ് ചെയ്ത JSON ഫയലിന്റെ മുഴുവൻ ഉള്ളടക്കവും paste ചെയ്യുക. paste പ്രശ്നമായാൽ `base64 -w0 key.json` ഔട്ട്പുട്ട് നൽകിയാലും മതി.)
+```
+npx wrangler deploy
+```
+അവസാനം `https://completehire.<നിങ്ങളുടെ-subdomain>.workers.dev` എന്ന ലിങ്ക് കിട്ടും.
+സ്വന്തം ഡൊമെയ്ൻ: Cloudflare Dashboard → Workers → completehire → Settings → Domains & Routes → Add custom domain (ഉദാ. `app.completehire.co.nz`).
+
+## 3. ആദ്യ ഉപയോഗം
+1. ലിങ്ക് തുറന്ന് പാസ്‌വേഡ് നൽകുക.
+2. "Cloud storage is empty" വരുമ്പോൾ **Import v4 Backup** → ഘട്ടം 0-ലെ ഫയൽ തിരഞ്ഞെടുക്കുക.
+3. മുകളിൽ **☁️ Synced** കണ്ടാൽ ഡാറ്റ cloud-ൽ എത്തി. ഫോണിൽ "Add to Home Screen" ചെയ്താൽ ആപ്പ് പോലെ ഉപയോഗിക്കാം.
+
+## 4. പ്രവർത്തനം
+- ഓരോ മാറ്റവും ~2 സെക്കൻഡിൽ cloud-ലേക്ക് പോകും. ഇന്റർനെറ്റ് ഇല്ലെങ്കിൽ ഉപകരണത്തിൽ സേവ് ആകും; കണക്ഷൻ വരുമ്പോൾ തനിയെ അപ്‌ലോഡ് ചെയ്യും.
+- രണ്ട് ഉപകരണത്തിൽ ഒരേ സമയം മാറ്റം വന്നാൽ ആപ്പ് ചോദിക്കും (Use cloud / Keep this device). ഒന്നും നിശ്ശബ്ദമായി മായ്ക്കില്ല.
+- bucket-ലെ ഘടന: `completehire/data/current.json` (ഡാറ്റ), `photos/` (രസീത് ഫോട്ടോകൾ), `backups/` (ദിവസേന ഓട്ടോ ബാക്കപ്പ് + restore-ന് മുൻപുള്ള കോപ്പി).
+- Settings → ☁️ Cloud Storage: Sync now, Cloud backups (restore), Sign out.
+- 📦 Download Full Backup ഇപ്പോഴും ഉണ്ട് (ഫോട്ടോ ഉൾപ്പെടെ). ഇടയ്ക്ക് ഡൗൺലോഡ് ചെയ്തു വയ്ക്കുക.
+- സുരക്ഷ: ഡാറ്റ API പാസ്‌വേഡ് ഇല്ലാതെ കിട്ടില്ല; bucket private. കൂടുതൽ സുരക്ഷയ്ക്ക് Cloudflare Zero Trust → Access (സൗജന്യം) കൂടി ഈ ഡൊമെയ്നിൽ ഇടാം.
+- പഴയ ഡാറ്റ എപ്പോഴെങ്കിലും വീണ്ടും വേണമെങ്കിൽ: Settings → Restore Backup (.json).
+
+## 5. പ്രശ്നപരിഹാരം
+- `Server error` / ⚠️: `npx wrangler tail` ഓടിച്ച് പിശക് കാണുക. സാധാരണ കാരണം: bucket പേര് തെറ്റ്, service account-ന് bucket permission ഇല്ല, JSON key തെറ്റായി paste ചെയ്തത്.
+- Error 1102 (CPU limit) വന്നാൽ Workers Paid plan ($5/മാസം) എടുക്കുക.
+- പാസ്‌വേഡ് മാറ്റാൻ: `npx wrangler secret put ACCESS_KEY` വീണ്ടും (എല്ലാ ഉപകരണങ്ങളും വീണ്ടും login ചെയ്യണം).
