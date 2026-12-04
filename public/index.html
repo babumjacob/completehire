@@ -1,0 +1,3416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#09090b">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Complete Hire Pro • v5 Online</title>
+<style>
+  :root {
+    --bg: #09090b;
+    --card: #131317;
+    --card-2: #1b1b21;
+    --input: #0d0d11;
+    --border: #282832;
+    --lime: #CCFF00;
+    --lime-hover: #d9ff33;
+    --lime-dim: rgba(204, 255, 0, 0.13);
+    --text: #f4f4f6;
+    --muted: #9ca3af;
+    --success: #22c55e;
+    --warn: #f59e0b;
+    --danger: #ef4444;
+    --info: #38bdf8;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    padding: 14px 14px 108px;
+    line-height: 1.48;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    background: linear-gradient(135deg, #16161c 0%, #101014 100%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    gap: 10px;
+    box-shadow: var(--shadow);
+  }
+  .brand-title { font-size: 20px; font-weight: 900; letter-spacing: -0.5px; }
+  .brand-title span { color: var(--lime); }
+  .brand-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .top-badges { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+  .sync-pill { cursor: pointer; border: 1px solid; font-size: 10px; font-weight: 700; padding: 5px 9px; border-radius: 999px; white-space: nowrap; background: transparent; font-family: inherit; }
+  .sync-pill.ok { background: rgba(34,197,94,0.14); border-color: rgba(34,197,94,0.3); color: #4ade80; }
+  .sync-pill.busy { background: rgba(56,189,248,0.12); border-color: rgba(56,189,248,0.35); color: #38bdf8; }
+  .sync-pill.off { background: rgba(245,158,11,0.12); border-color: rgba(245,158,11,0.35); color: #fbbf24; }
+  .sync-pill.err { background: rgba(239,68,68,0.14); border-color: rgba(239,68,68,0.35); color: #f87171; }
+  .gst-pill {
+    font-size: 10px;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--lime-dim);
+    border: 1px solid rgba(204, 255, 0, 0.35);
+    color: var(--lime);
+    white-space: nowrap;
+    letter-spacing: 0.4px;
+  }
+  .offline-pill {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: rgba(34, 197, 94, 0.14);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    color: #4ade80;
+    white-space: nowrap;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 15px;
+    margin-bottom: 13px;
+    box-shadow: var(--shadow);
+  }
+  .card-title {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--lime);
+    margin-bottom: 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .label {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 9px 0 4px;
+    display: block;
+    font-weight: 700;
+  }
+  .input, select.input, textarea.input {
+    width: 100%;
+    background: var(--input);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .input:focus {
+    outline: none;
+    border-color: var(--lime);
+    box-shadow: 0 0 0 3px rgba(204, 255, 0, 0.12);
+  }
+  .row { display: flex; gap: 9px; flex-wrap: wrap; }
+  .row > div { flex: 1; min-width: 160px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+  @media (max-width: 640px) { .grid-3 { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .stat-box {
+    background: linear-gradient(180deg, #1d1d24 0%, #17171d 100%);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 12px 13px;
+  }
+  .stat-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.4px; }
+  .stat-val { font-size: 19px; font-weight: 900; margin-top: 3px; letter-spacing: -0.3px; }
+  .stat-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+  .btn {
+    background: var(--lime);
+    color: #050505;
+    border: none;
+    padding: 12px 14px;
+    border-radius: 11px;
+    font-weight: 800;
+    width: 100%;
+    margin-top: 9px;
+    font-size: 14px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: transform 0.1s, background 0.15s;
+  }
+  .btn:hover { background: var(--lime-hover); }
+  .btn:active { transform: scale(0.98); }
+  .btn.dark { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+  .btn.dark:hover { border-color: #3f3f4e; background: #23232b; }
+  .btn.green { background: #16a34a; color: #fff; }
+  .btn.green:hover { background: #15803d; }
+  .btn.blue { background: #0284c7; color: #fff; }
+  .btn.blue:hover { background: #0369a1; }
+  .btn.danger { background: rgba(239,68,68,0.14); color: #f87171; border: 1px solid rgba(239,68,68,0.35); }
+  .btn.danger:hover { background: rgba(239,68,68,0.22); }
+  .btn.sm { padding: 7px 10px; font-size: 12px; width: auto; margin-top: 0; border-radius: 8px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .chip {
+    padding: 6px 12px;
+    background: var(--input);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    user-select: none;
+    color: var(--muted);
+    transition: all 0.15s;
+  }
+  .chip.on { background: var(--lime); color: #000; font-weight: 800; border-color: var(--lime); }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .b-paid { background: rgba(34,197,94,0.18); color: #4ade80; }
+  .b-unpaid { background: rgba(245,158,11,0.18); color: #fbbf24; }
+  .b-quote { background: rgba(56,189,248,0.18); color: #7dd3fc; }
+  .b-returned { background: rgba(168,85,247,0.18); color: #c084fc; }
+  .b-info { background: rgba(56,189,248,0.15); color: #38bdf8; }
+  .b-loan { background: rgba(204,255,0,0.15); color: var(--lime); }
+
+  .item-box {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 13px;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .item-box .remove {
+    position: absolute;
+    top: 9px;
+    right: 9px;
+    background: #2b2b34;
+    border: 1px solid #3c3c47;
+    color: #f87171;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .line-total { color: var(--lime); font-weight: 800; font-size: 15px; margin-top: 8px; }
+
+  .totals {
+    background: linear-gradient(135deg, #d8ff33 0%, #b8e600 100%);
+    color: #050505;
+    border-radius: 13px;
+    padding: 14px 15px;
+    margin-top: 12px;
+    font-weight: 700;
+  }
+  .totals .row-line { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 13px; }
+  .totals .grand { font-size: 19px; font-weight: 900; border-top: 2px solid rgba(0,0,0,0.22); padding-top: 8px; margin-top: 8px; }
+
+  .list-row {
+    background: var(--input);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 12px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .list-row-main { min-width: 190px; flex: 1; }
+  .list-row-actions { display: flex; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+  .empty { color: var(--muted); font-size: 13px; padding: 12px 0; text-align: center; }
+
+  .nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(12, 12, 16, 0.97);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    padding: 7px 4px calc(10px + env(safe-area-inset-bottom));
+    z-index: 100;
+  }
+  .nav-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 9.5px;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    padding: 5px 3px;
+    border-radius: 10px;
+    flex: 1;
+    transition: all 0.15s;
+  }
+  .nav-btn span.ico { font-size: 17px; }
+  .nav-btn.active { color: var(--lime); background: var(--lime-dim); }
+
+  .tab { display: none; }
+  .tab.active { display: block; }
+
+  .bar-bg { background: #22222a; height: 8px; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+  .bar-fill { background: var(--lime); height: 100%; border-radius: 99px; transition: width 0.3s; }
+
+  .alert-box {
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    color: #fcd34d;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+
+  .check-inline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text);
+    margin-top: 10px;
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  .check-inline input { width: 16px; height: 16px; accent-color: var(--lime); }
+
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 5, 8, 0.94);
+    backdrop-filter: blur(8px);
+    z-index: 999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+    text-align: center;
+  }
+  .receipt-preview-img {
+    max-width: 100%;
+    max-height: 68vh;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    margin: 10px 0;
+    object-fit: contain;
+  }
+
+  .report-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 8px;
+  }
+  .report-table th {
+    text-align: left;
+    padding: 8px 6px;
+    border-bottom: 2px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+  }
+  .report-table td {
+    padding: 7px 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .report-table .right { text-align: right; }
+  .report-table .total-row td {
+    font-weight: 800;
+    border-top: 2px solid var(--lime);
+    padding-top: 10px;
+    color: var(--lime);
+  }
+  .report-section {
+    background: var(--card-2);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .report-section h4 {
+    font-size: 13px;
+    color: var(--lime);
+    margin-bottom: 8px;
+  }
+
+  #printArea { display: none; }
+  @media print {
+    body { background: #fff !important; color: #000 !important; padding: 0 !important; max-width: 100%; }
+    .no-print, .nav, .topbar, .tab, .modal-overlay { display: none !important; }
+    #printArea {
+      display: block !important;
+      padding: 24px;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #111;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    #printArea .p-head { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #111; padding-bottom: 12px; margin-bottom: 16px; }
+    #printArea .brand { font-size: 24px; font-weight: 900; }
+    #printArea .brand span { color: #5a8f00; }
+    #printArea .doc-badge { font-size: 18px; font-weight: 800; text-transform: uppercase; text-align: right; }
+    #printArea .meta { font-size: 12px; color: #444; margin-top: 3px; }
+    #printArea .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; font-size: 13px; margin-bottom: 16px; background: #f8f9fa; padding: 12px; border-radius: 6px; }
+    #printArea .info-grid strong { display: block; font-size: 10px; text-transform: uppercase; color: #666; }
+    #printArea table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+    #printArea th { text-align: left; border-bottom: 2px solid #222; padding: 8px 6px; font-size: 11px; text-transform: uppercase; color: #333; }
+    #printArea td { padding: 8px 6px; border-bottom: 1px solid #ddd; vertical-align: top; }
+    #printArea .right { text-align: right; }
+    #printArea .totals-table td { border: none; padding: 4px 6px; }
+    #printArea .grand-row td { font-size: 16px; font-weight: 800; border-top: 2px solid #222; padding-top: 8px; }
+    #printArea .bank-box { margin-top: 18px; padding: 10px 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 12px; background: #fafafa; }
+    #printArea .terms { margin-top: 16px; font-size: 11px; color: #444; border-top: 1px solid #ddd; padding-top: 10px; }
+  }
+</style>
+</head>
+<body>
+  <div id="bootCover" style="position:fixed;inset:0;background:#09090b;z-index:9000;display:flex;align-items:center;justify-content:center;color:#9ca3af;font-size:13px;">☁️ Loading your data…</div>
+
+  <!-- Cloud Login Modal -->
+  <div id="cloudLoginModal" class="modal-overlay no-print" role="dialog" aria-modal="true" style="z-index:10000;">
+    <div class="modal-card">
+      <div style="font-size:28px;margin-bottom:6px;">☁️</div>
+      <div style="font-size:17px;font-weight:800;">Complete Hire Pro – Sign in</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px;">Enter the access password to open your online data</div>
+      <input id="cloudKeyInput" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" class="input" placeholder="Access password" style="text-align:center;margin-top:12px;">
+      <div id="cloudLoginErr" style="color:var(--danger);font-size:12px;margin-top:6px;display:none;"></div>
+      <button class="btn" type="button" id="cloudLoginBtn">Sign in</button>
+    </div>
+  </div>
+
+  <!-- First-run: cloud is empty -->
+  <div id="cloudWelcomeModal" class="modal-overlay no-print" role="dialog" aria-modal="true" style="z-index:9999;">
+    <div class="modal-card">
+      <div style="font-size:28px;margin-bottom:6px;">📦</div>
+      <div style="font-size:17px;font-weight:800;">Cloud storage is empty</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5;">Bring in your existing data: pick the <b>Full Backup (.json)</b> you downloaded from the old v4 app. It will be uploaded to your Cloudflare storage.</div>
+      <button class="btn" type="button" onclick="document.getElementById('welcomeFile').click()">📂 Import v4 Backup (.json)</button>
+      <button class="btn dark" type="button" onclick="document.getElementById('cloudWelcomeModal').classList.remove('open')">Start with empty data</button>
+      <input id="welcomeFile" type="file" accept=".json" style="display:none" onchange="importBackup(event)">
+    </div>
+  </div>
+
+  <!-- Sync conflict -->
+  <div id="cloudConflictModal" class="modal-overlay no-print" role="dialog" aria-modal="true" style="z-index:9999;">
+    <div class="modal-card">
+      <div style="font-size:28px;margin-bottom:6px;">⚠️</div>
+      <div style="font-size:17px;font-weight:800;">Data changed on another device</div>
+      <div id="conflictInfo" style="font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5;"></div>
+      <button class="btn blue" type="button" id="conflictUseCloud">☁️ Use cloud version</button>
+      <button class="btn dark" type="button" id="conflictKeepLocal">📱 Keep this device's version (overwrite cloud)</button>
+      <button class="btn dark" type="button" id="conflictDownload">⬇️ Download this device's copy first</button>
+      <div style="font-size:11px;color:var(--muted);margin-top:8px;">The cloud always keeps dated backups, so nothing is lost either way.</div>
+    </div>
+  </div>
+
+  <!-- PIN Lock Modal -->
+  <div id="pinLockModal" class="modal-overlay no-print" role="dialog" aria-modal="true" aria-labelledby="pinLockTitle">
+    <div class="modal-card">
+      <div style="font-size:28px;margin-bottom:6px;">🔒</div>
+      <div id="pinLockTitle" style="font-size:17px;font-weight:800;">Complete Hire Pro Locked</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px;">Enter your 4–6 digit PIN to unlock</div>
+      <input id="pinUnlockInput" type="password" inputmode="numeric" maxlength="6" autocomplete="off" class="input" placeholder="••••" style="text-align:center;font-size:22px;letter-spacing:8px;margin-top:12px;">
+      <div id="pinErrorMsg" style="color:var(--danger);font-size:12px;margin-top:6px;display:none;">Incorrect PIN. Try again.</div>
+      <button class="btn" type="button" onclick="verifyAppPin()">Unlock App</button>
+    </div>
+  </div>
+
+  <!-- Secure Receipt Image Viewer Modal -->
+  <div id="receiptModal" class="modal-overlay no-print" role="dialog" aria-modal="true" onclick="if(event.target===this)closeReceiptModal()">
+    <div class="modal-card" style="max-width:560px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong style="font-size:13px;color:var(--lime);">🧾 Stored Receipt Photo</strong>
+        <button class="btn sm dark" type="button" onclick="closeReceiptModal()">✕ Close</button>
+      </div>
+      <img id="receiptModalImg" class="receipt-preview-img" alt="Stored Receipt">
+    </div>
+  </div>
+
+  <div class="topbar no-print">
+    <div>
+      <div class="brand-title">COMPLETE<span>HIRE</span> PRO <span style="font-size:12px;font-weight:600;color:var(--muted);">v5 ☁️</span></div>
+      <div class="brand-sub" id="topBizSub">Completehire LTC Limited • 1 Edward Street, Pahiatua 4910</div>
+    </div>
+    <div class="top-badges">
+      <button class="sync-pill busy" id="syncPill" type="button" onclick="syncNow()" title="Tap to sync now">☁️ Connecting…</button>
+      <span class="gst-pill" id="gstBadge">NO GST</span>
+      <button id="topLockBtn" class="btn sm dark" type="button" style="display:none;padding:4px 8px;font-size:11px;" onclick="lockAppNow()" title="Lock App">🔒</button>
+    </div>
+  </div>
+
+  <!-- TAB 1: DASHBOARD -->
+  <div id="tab-dash" class="tab active no-print">
+    <div id="gstThresholdAlert" class="alert-box" style="display:none;"></div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>📊 Business Overview (NZ Tax Year)</span>
+        <select id="dashPeriod" class="input" style="width:auto;padding:5px 9px;font-size:12px;" onchange="renderDashboard()">
+          <option value="all">All Time</option>
+          <option value="month">This Month</option>
+          <option value="taxyear">Current NZ Tax Year (Apr–Mar)</option>
+        </select>
+      </div>
+      <div class="grid-3">
+        <div class="stat-box">
+          <div class="stat-lbl">Paid Hire Revenue</div>
+          <div class="stat-val" style="color:var(--success)" id="stRev">$0.00</div>
+          <div class="stat-sub" id="stRevSub">0 paid invoice(s)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-lbl">Unpaid Receivables</div>
+          <div class="stat-val" style="color:var(--warn)" id="stUnpaid">$0.00</div>
+          <div class="stat-sub" id="stUnpaidSub">0 unpaid invoice(s)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-lbl">Purchases &amp; Stock</div>
+          <div class="stat-val" style="color:var(--info)" id="stPur">$0.00</div>
+          <div class="stat-sub" id="stPurSub">0 purchase order(s)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-lbl">Operating Expenses</div>
+          <div class="stat-val" style="color:var(--danger)" id="stExp">$0.00</div>
+          <div class="stat-sub" id="stExpSub">Incl. IRD vehicle km + Interest</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-lbl">Net Profit (Before Tax)</div>
+          <div class="stat-val" style="color:var(--lime)" id="stProfit">$0.00</div>
+          <div class="stat-sub" id="stMargin">Net Margin: 0%</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-lbl">Director Loan Balance</div>
+          <div class="stat-val" style="color:var(--text)" id="stLoanBal">$0.00</div>
+          <div class="stat-sub" id="stLoanSub">0 loan(s)</div>
+        </div>
+      </div>
+
+      <div style="margin-top:13px;">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);">
+          <span>NZ GST Registration Threshold ($60,000 / 12m)</span>
+          <span id="gstProgTxt">$0.00 / $60,000 (0%)</span>
+        </div>
+        <div class="bar-bg"><div class="bar-fill" id="gstProgBar" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>⏰ Active Hires, Unpaid Invoices &amp; Held Bonds</span></div>
+      <div id="dashActionList" class="empty">No unpaid invoices or held bonds right now ✓</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>⚡ Quick Actions</span></div>
+      <div class="grid-2">
+        <button class="btn" type="button" onclick="switchTab('inv')">+ New Invoice / Quote</button>
+        <button class="btn dark" type="button" onclick="switchTab('pur')">🛒 Record Purchase / Stock</button>
+        <button class="btn dark" type="button" onclick="switchTab('exp')">💸 Record Expense / KM</button>
+        <button class="btn dark" type="button" onclick="switchTab('fin')">💰 Director Loan / Finance</button>
+        <button class="btn dark" type="button" onclick="switchTab('rep')">📑 Full Reports (P&amp;L)</button>
+        <button class="btn dark" type="button" onclick="exportCSV('purchases')">📥 Export Purchases CSV</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: INVOICES & QUOTES -->
+  <div id="tab-inv" class="tab no-print">
+    <div class="card">
+      <div class="card-title">
+        <span id="formTitle">🧾 Create Invoice / Quote</span>
+        <button class="btn sm dark" type="button" onclick="resetInvoiceForm()">Clear / New</button>
+      </div>
+
+      <div class="row">
+        <div>
+          <span class="label">Document Type</span>
+          <select id="docType" class="input" onchange="updateDocPrefix()">
+            <option value="Invoice">Tax / Hire Invoice</option>
+            <option value="Quote">Quote / Estimate</option>
+          </select>
+        </div>
+        <div>
+          <span class="label">Status</span>
+          <select id="invStatus" class="input">
+            <option value="Unpaid">Unpaid (Sent)</option>
+            <option value="Paid">Paid</option>
+            <option value="Quote">Quote</option>
+            <option value="Returned">Returned &amp; Closed</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <span class="label">Doc No</span>
+          <input id="inv" class="input" value="CH-001">
+        </div>
+        <div>
+          <span class="label">Payment Method</span>
+          <select id="payMethod" class="input">
+            <option value="Bank Transfer">Bank Transfer</option>
+            <option value="Cash">Cash</option>
+            <option value="EFTPOS / Card">EFTPOS / Card</option>
+            <option value="Pending">Pending</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <span class="label">Hire From</span>
+          <input id="from" type="date" class="input">
+        </div>
+        <div>
+          <span class="label">Return To</span>
+          <input id="to" type="date" class="input">
+        </div>
+      </div>
+      <div id="daysInfo" style="color:var(--lime);font-size:12px;font-weight:700;margin-top:6px;"></div>
+
+      <span class="label">Customer Name (Pick saved or type new)</span>
+      <input id="cname" class="input" list="customerDatalist" placeholder="Customer or Business Name" onchange="autoFillCustomer()">
+      <datalist id="customerDatalist"></datalist>
+
+      <div class="row">
+        <div>
+          <span class="label">Phone</span>
+          <input id="cph" class="input" placeholder="027...">
+        </div>
+        <div>
+          <span class="label">Email</span>
+          <input id="cemail" type="email" class="input" placeholder="customer@email.co.nz">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <span class="label">Address</span>
+          <input id="caddr" class="input" placeholder="Pahiatua">
+        </div>
+        <div>
+          <span class="label">Driver Licence / ID (Security)</span>
+          <input id="cid" class="input" placeholder="Optional ID / Rego">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>🛠️ Hire Items</span></div>
+      <span class="label">Default Rate Type</span>
+      <div class="chips" id="rateChips">
+        <span class="chip on" data-rate="Full Day">Full Day</span>
+        <span class="chip" data-rate="Half Day">Half Day</span>
+        <span class="chip" data-rate="Weekend">Weekend</span>
+      </div>
+
+      <div id="items"></div>
+      <button class="btn dark" type="button" onclick="addItem()">+ Add Hire Item</button>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div>
+          <span class="label">Refundable Bond $</span>
+          <input id="bond" type="number" class="input" value="0" min="0" step="any">
+        </div>
+        <div>
+          <span class="label">Delivery / Pick-up $</span>
+          <input id="del" type="number" class="input" value="0" min="0" step="any">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <span class="label">Discount $</span>
+          <input id="disc" type="number" class="input" value="0" min="0" step="any">
+        </div>
+        <div>
+          <span class="label">Bond Status</span>
+          <select id="bondStatus" class="input">
+            <option value="N/A">No Bond</option>
+            <option value="Held">Bond Held</option>
+            <option value="Refunded">Bond Refunded</option>
+          </select>
+        </div>
+      </div>
+
+      <span class="label">Notes / Condition Check</span>
+      <input id="notes" class="input" placeholder="e.g. Full tank fuel, clean condition, ramps included">
+
+      <div class="totals">
+        <div class="row-line"><span>Hire Subtotal</span><span id="sub">$0.00</span></div>
+        <div class="row-line"><span>Delivery</span><span id="delShow">$0.00</span></div>
+        <div class="row-line"><span>Discount</span><span id="discShow">-$0.00</span></div>
+        <div class="row-line" id="gstRow" style="display:none;"><span>GST (15%)</span><span id="gstShow">$0.00</span></div>
+        <div class="row-line"><span>Refundable Bond (Held Separately)</span><span id="bondShow">$0.00</span></div>
+        <div class="row-line grand"><span>TOTAL PAYABLE</span><span id="gt">$0.00</span></div>
+      </div>
+
+      <button class="btn" type="button" onclick="saveInvoice()">💾 Save Invoice / Quote</button>
+      <div class="row">
+        <div><button class="btn green" type="button" onclick="shareWhatsApp()">📲 WhatsApp</button></div>
+        <div><button class="btn blue" type="button" onclick="shareEmail()">✉️ Email</button></div>
+      </div>
+      <button class="btn dark" type="button" onclick="doPrint()">🖨️ Print / Save PDF Invoice</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>📂 Saved Invoices &amp; Quotes</span>
+        <select id="filterStatus" class="input" style="width:auto;padding:4px 8px;font-size:12px;" onchange="renderSaved()">
+          <option value="ALL">All</option>
+          <option value="Unpaid">Unpaid</option>
+          <option value="Paid">Paid</option>
+          <option value="Quote">Quotes</option>
+          <option value="Returned">Returned</option>
+        </select>
+      </div>
+      <input id="searchInv" class="input" placeholder="Search invoice no or customer..." oninput="renderSaved()" style="margin-bottom:10px;">
+      <div id="savedList" class="empty">No invoices saved yet</div>
+    </div>
+  </div>
+
+  <!-- TAB 3: PURCHASES & SUPPLIERS -->
+  <div id="tab-pur" class="tab no-print">
+    <div class="card">
+      <div class="card-title"><span>🛒 Record Purchase (Where Bought, Item &amp; Cost $)</span></div>
+      <div class="row">
+        <div>
+          <span class="label">Purchase Date</span>
+          <input id="purDate" type="date" class="input">
+        </div>
+        <div>
+          <span class="label">Bought From (Store / Supplier)</span>
+          <input id="purStore" class="input" list="supplierDatalist" placeholder="e.g. Bunnings, Mitre 10, Repco, TradeMe">
+          <datalist id="supplierDatalist"></datalist>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <span class="label">Item / Tool / Part Bought</span>
+          <input id="purItem" class="input" list="itemList" placeholder="e.g. Chainsaw chain, Trailer wheel, Mower">
+        </div>
+        <div>
+          <span class="label">Purchase Type</span>
+          <select id="purType" class="input">
+            <option value="Rental Fleet Asset">Rental Fleet Asset (Hireable)</option>
+            <option value="Spare Part / Repair">Spare Part / Repair Stock</option>
+            <option value="Consumable / Fuel / Oil">Consumable / Fuel / Oil</option>
+            <option value="Shop / Garage Tool">Shop / Garage Tool</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <span class="label">Qty</span>
+          <input id="purQty" type="number" class="input" value="1" min="1" step="1" oninput="calcPurPreview()">
+        </div>
+        <div>
+          <span class="label">Unit Price (NZD $)</span>
+          <input id="purUnit" type="number" class="input" value="0" min="0" step="any" oninput="calcPurPreview()">
+        </div>
+        <div>
+          <span class="label">Total Paid (NZD $)</span>
+          <input id="purTotal" type="number" class="input" value="0" min="0" step="any" oninput="syncUnitFromTotal()">
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <span class="label">Payment Method</span>
+          <select id="purPay" class="input">
+            <option value="Debit / EFTPOS">Debit / EFTPOS</option>
+            <option value="Credit Card">Credit Card</option>
+            <option value="Cash">Cash</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+          </select>
+        </div>
+        <div>
+          <span class="label">Location / Branch / Notes</span>
+          <input id="purNotes" class="input" placeholder="e.g. Palmerston North branch, Receipt #104">
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <span class="label">Receipt Photo (Compressed)</span>
+          <input id="purPhoto" type="file" accept="image/*" class="input" style="padding:7px;font-size:12px;">
+        </div>
+        <div>
+          <span class="label">Suggested Daily Hire Rate $ (If Fleet)</span>
+          <input id="purHireRate" type="number" class="input" value="0" min="0" step="any" placeholder="Optional">
+        </div>
+      </div>
+
+      <label class="check-inline">
+        <input id="purAddFleet" type="checkbox" checked>
+        <span>Also add/update in <strong>Fleet ROI</strong> &amp; <strong>Expense Ledger</strong> automatically</span>
+      </label>
+
+      <button class="btn" type="button" onclick="addPurchase()">💾 Save Purchase Record</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>🏪 Supplier Spend Summary</span></div>
+      <div id="supplierSummary" class="empty">No supplier purchases yet</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>📦 Purchase History Ledger</span>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <select id="filterPurType" class="input" style="width:auto;padding:4px 8px;font-size:12px;" onchange="renderPurchases()">
+            <option value="ALL">All Types</option>
+            <option value="Rental Fleet Asset">Fleet Asset</option>
+            <option value="Spare Part / Repair">Spare Part / Repair</option>
+            <option value="Consumable / Fuel / Oil">Consumable / Fuel / Oil</option>
+            <option value="Shop / Garage Tool">Shop / Garage Tool</option>
+          </select>
+          <button class="btn sm dark" type="button" onclick="exportCSV('purchases')">📥 Export CSV</button>
+        </div>
+      </div>
+      <input id="searchPur" class="input" placeholder="Search store, item, or notes..." oninput="renderPurchases()" style="margin-bottom:10px;">
+      <div id="purList" class="empty">No purchases recorded yet</div>
+    </div>
+  </div>
+
+  <!-- TAB 4: EXPENSES & IRD LOGBOOK -->
+  <div id="tab-exp" class="tab no-print">
+    <div class="card">
+      <div class="card-title"><span>💸 Record Business Expense (IRD Ready)</span></div>
+      <div class="row">
+        <div>
+          <span class="label">Date</span>
+          <input id="expDate" type="date" class="input">
+        </div>
+        <div>
+          <span class="label">Category</span>
+          <select id="expCat" class="input">
+            <option value="Tools & Equipment (<$1,000 Low-Value Asset)">Tools &lt;$1,000 (100% Write-off)</option>
+            <option value="Equipment >$1,000 (Depreciable Asset)">Equipment &gt;$1,000 (Depreciable)</option>
+            <option value="Purchases & Stock">Purchases &amp; Stock</option>
+            <option value="Repairs, Parts & Maintenance">Repairs, Parts &amp; Maintenance</option>
+            <option value="Fuel & Consumables">Fuel &amp; Consumables (2-stroke, oil)</option>
+            <option value="Marketing, Domain & Software">Marketing, Website &amp; Software</option>
+            <option value="Insurance & Registration">Insurance &amp; Trailer WOF/Rego</option>
+            <option value="Home Garage / Utilities %">Home Garage / Power / Internet %</option>
+            <option value="Accounting & Legal">Accounting &amp; Legal</option>
+            <option value="Director Loan Interest">Director Loan Interest</option>
+            <option value="Other Business Expense">Other Business Expense</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <span class="label">Supplier / Description</span>
+          <input id="expDesc" class="input" placeholder="e.g. Bunnings chainsaw chain, WOF">
+        </div>
+        <div>
+          <span class="label">Amount (NZD $)</span>
+          <input id="expAmt" type="number" class="input" placeholder="0.00" min="0" step="any">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <span class="label">Receipt Saved?</span>
+          <select id="expRec" class="input">
+            <option value="Yes">Yes (Receipt Stored)</option>
+            <option value="Bank Statement">Bank Statement Only</option>
+            <option value="No">Missing Receipt</option>
+          </select>
+        </div>
+        <div>
+          <span class="label">Receipt Photo (Compressed)</span>
+          <input id="expPhoto" type="file" accept="image/*" class="input" style="padding:7px;font-size:12px;">
+        </div>
+      </div>
+      <button class="btn" type="button" onclick="addExpense()">+ Save Expense</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>🚗 NZ IRD Business Vehicle Logbook</span></div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">
+        IRD Tier 1 Rates: Petrol <b>$1.20/km</b> • Diesel <b>$1.30/km</b> • Hybrid <b>$0.90/km</b> • EV <b>$1.22/km</b>
+      </p>
+      <div class="row">
+        <div>
+          <span class="label">Date</span>
+          <input id="kmDate" type="date" class="input">
+        </div>
+        <div>
+          <span class="label">Vehicle Type</span>
+          <select id="kmType" class="input">
+            <option value="1.20">Petrol ($1.20/km)</option>
+            <option value="1.30">Diesel ($1.30/km)</option>
+            <option value="0.90">Petrol Hybrid ($0.90/km)</option>
+            <option value="1.22">Electric ($1.22/km)</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <span class="label">Business Trip Purpose</span>
+          <input id="kmPurpose" class="input" placeholder="e.g. Deliver trailer to Woodville">
+        </div>
+        <div>
+          <span class="label">Distance (km)</span>
+          <input id="kmDist" type="number" class="input" placeholder="0" min="0" step="any">
+        </div>
+      </div>
+      <button class="btn dark" type="button" onclick="addKmLog()">+ Log Business Trip</button>
+      <div id="kmSummary" style="font-size:12px;color:var(--lime);font-weight:700;margin-top:10px;"></div>
+      <div id="kmList" style="margin-top:8px;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>📋 Expense Ledger</span></div>
+      <div id="expList" class="empty">No expenses recorded yet</div>
+    </div>
+  </div>
+
+  <!-- TAB 5: INVENTORY & FLEET ROI -->
+  <div id="tab-invt" class="tab no-print">
+    <div class="card">
+      <div class="card-title"><span>🚜 Add Rental Equipment / Asset</span></div>
+      <div class="row">
+        <div>
+          <span class="label">Equipment Name</span>
+          <input id="eqName" class="input" placeholder="e.g. Mini Trailer 8x5">
+        </div>
+        <div>
+          <span class="label">Purchase Cost ($)</span>
+          <input id="eqCost" type="number" class="input" placeholder="1800" min="0" step="any">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <span class="label">Full Day Rate ($)</span>
+          <input id="eqRate" type="number" class="input" placeholder="65" min="0" step="any">
+        </div>
+        <div>
+          <span class="label">Default Bond ($)</span>
+          <input id="eqBond" type="number" class="input" placeholder="100" min="0" step="any">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <span class="label">Status</span>
+          <select id="eqStatus" class="input">
+            <option value="Available">Available</option>
+            <option value="Hired Out">Hired Out</option>
+            <option value="Maintenance">In Maintenance</option>
+          </select>
+        </div>
+        <div>
+          <span class="label">Supplier / Rego / Serial</span>
+          <input id="eqSerial" class="input" placeholder="Store / Rego / Serial">
+        </div>
+      </div>
+      <button class="btn" type="button" onclick="addEquipment()">+ Add to Fleet &amp; Price List</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>📈 Fleet Utilization &amp; Break-Even ROI</span></div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">
+        Tracks purchase cost, supplier source, earned hire revenue, and break-even progress for each item.
+      </p>
+      <div id="fleetList" class="empty">No equipment added yet</div>
+    </div>
+  </div>
+
+  <!-- TAB 6: FINANCE / DIRECTOR LOAN -->
+  <div id="tab-fin" class="tab no-print">
+    <div class="card">
+      <div class="card-title"><span>💰 Director Loan to Company</span></div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">
+        Record money the Director puts into the company. You can set an interest rate and automatically accrue interest. Interest is posted as a business expense.
+      </p>
+      <div class="row">
+        <div>
+          <span class="label">Loan Date</span>
+          <input id="loanDate" type="date" class="input">
+        </div>
+        <div>
+          <span class="label">Director / Lender Name</span>
+          <input id="loanDirector" class="input" value="Director" placeholder="Director name">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <span class="label">Principal Amount (NZD $)</span>
+          <input id="loanAmount" type="number" class="input" placeholder="0.00" min="0" step="any">
+        </div>
+        <div>
+          <span class="label">Interest Rate (% p.a.)</span>
+          <input id="loanRate" type="number" class="input" value="0" min="0" step="0.01" placeholder="e.g. 5.5">
+        </div>
+      </div>
+      <span class="label">Notes / Reference</span>
+      <input id="loanNotes" class="input" placeholder="e.g. Working capital for fleet purchase">
+      <button class="btn" type="button" onclick="addDirectorLoan()">💾 Record Director Loan</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>📈 Accrue Interest Automatically</span></div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">
+        Calculates simple interest on outstanding principal from last accrual date (or loan start) up to the date you choose. Creates an expense entry and increases the loan balance.
+      </p>
+      <div class="row">
+        <div>
+          <span class="label">Accrue Interest Up To</span>
+          <input id="accrueToDate" type="date" class="input">
+        </div>
+        <div style="display:flex;align-items:flex-end;">
+          <button class="btn green" type="button" onclick="accrueAllInterest()">⚡ Accrue Interest Now</button>
+        </div>
+      </div>
+      <div id="accruePreview" style="font-size:13px;color:var(--lime);margin-top:10px;font-weight:700;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>📋 Director Loan Ledger</span></div>
+      <div id="loanList" class="empty">No director loans recorded yet</div>
+    </div>
+  </div>
+
+  <!-- TAB 7: REPORTS (P&L + Debit/Credit) -->
+  <div id="tab-rep" class="tab no-print">
+    <div class="card">
+      <div class="card-title"><span>📑 Full Business Reports</span></div>
+      <div class="row">
+        <div>
+          <span class="label">Report Period</span>
+          <select id="repPeriod" class="input" onchange="toggleCustomDates()">
+            <option value="taxyear">Current NZ Tax Year (1 Apr – 31 Mar)</option>
+            <option value="prevtaxyear">Previous NZ Tax Year</option>
+            <option value="month">This Month</option>
+            <option value="all">All Time</option>
+            <option value="custom">Custom Date Range</option>
+            <option value="asat">As at Specific Date (e.g. 31 March)</option>
+          </select>
+        </div>
+      </div>
+      <div class="row" id="customDateRow" style="display:none;">
+        <div>
+          <span class="label">From Date</span>
+          <input id="repFrom" type="date" class="input">
+        </div>
+        <div>
+          <span class="label">To Date / As At</span>
+          <input id="repTo" type="date" class="input">
+        </div>
+      </div>
+      <button class="btn" type="button" onclick="generateReports()">📊 Generate Profit &amp; Loss + Summary</button>
+      <button class="btn dark" type="button" onclick="printReport()">🖨️ Print / Save Report PDF</button>
+    </div>
+
+    <div id="reportOutput" style="display:none;">
+      <div class="card">
+        <div class="card-title"><span>📈 Profit &amp; Loss Statement</span></div>
+        <div id="plContent"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>⚖️ High-Level Debit / Credit Position</span></div>
+        <div id="dcContent"></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span>💰 Director Loan Position</span></div>
+        <div id="loanReportContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 8: SETTINGS & BACKUP -->
+  <div id="tab-set" class="tab no-print">
+    <div class="card">
+      <div class="card-title"><span>🏢 Business &amp; Tax Settings</span></div>
+      <span class="label">Trading / Company Name</span>
+      <input id="setBizName" class="input" value="COMPLETE HIRE">
+      <span class="label">Legal Entity</span>
+      <input id="setLegal" class="input" value="Completehire LTC Limited">
+      <div class="row">
+        <div>
+          <span class="label">Address</span>
+          <input id="setAddr" class="input" value="1 Edward Street, Pahiatua 4910">
+        </div>
+        <div>
+          <span class="label">Phone</span>
+          <input id="setPhone" class="input" value="022 415 5161">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <span class="label">Email / Website</span>
+          <input id="setWeb" class="input" value="completehire.co.nz">
+        </div>
+        <div>
+          <span class="label">NZBN / IRD Number</span>
+          <input id="setNzbn" class="input" placeholder="Optional">
+        </div>
+      </div>
+      <span class="label">Bank Account for Invoice Payments</span>
+      <input id="setBank" class="input" placeholder="e.g. ANZ 06-XXXX-XXXXXXX-00 (Ref: Invoice No)">
+
+      <div class="row">
+        <div>
+          <span class="label">GST Registration Status</span>
+          <select id="setGstMode" class="input">
+            <option value="none">Not GST Registered (No GST)</option>
+            <option value="exclusive">GST Registered (Add 15% GST)</option>
+            <option value="inclusive">GST Registered (Prices Incl. 15% GST)</option>
+          </select>
+        </div>
+        <div>
+          <span class="label">App Lock PIN (4-6 Digits)</span>
+          <input id="setAppPin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" class="input" placeholder="Leave blank for no PIN">
+        </div>
+      </div>
+      <span class="label">Invoice Footer / Hire Terms</span>
+      <input id="setTerms" class="input" value="Equipment must be returned clean &amp; fuelled. Late returns charged at daily rate. Hirer responsible for damage/loss.">
+      <button class="btn" type="button" onclick="saveSettings()">💾 Save Settings</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>☁️ Cloud Storage</span></div>
+      <div id="cloudInfo" style="font-size:12px;color:var(--muted);line-height:1.6;">Not connected</div>
+      <div class="grid-2">
+        <button class="btn dark" type="button" onclick="syncNow()">🔄 Sync now</button>
+        <button class="btn dark" type="button" onclick="loadCloudBackups()">🗂️ Cloud backups</button>
+      </div>
+      <div id="cloudBackups" style="margin-top:8px;"></div>
+      <button class="btn danger" type="button" onclick="cloudSignOut()">🚪 Sign out of this device</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>🛡️ Security, Backup &amp; Accountant Export</span></div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:8px;">
+        Data is stored in Cloudflare (with a copy cached on this device). SHA-256 PIN hashing and CSV formula-injection neutralization are kept. You can still download a JSON backup any time.
+      </p>
+      <div class="grid-2">
+        <button class="btn dark" type="button" onclick="exportBackup()">📦 Download Full Backup (.json)</button>
+        <button class="btn dark" type="button" onclick="document.getElementById('importFile').click()">📂 Restore Backup (.json)</button>
+        <button class="btn dark" type="button" onclick="exportCSV('invoices')">📊 Invoices CSV</button>
+        <button class="btn dark" type="button" onclick="exportCSV('purchases')">📊 Purchases CSV</button>
+        <button class="btn dark" type="button" onclick="exportCSV('expenses')">📊 Expenses CSV</button>
+        <button class="btn dark" type="button" onclick="exportCSV('fleet')">📊 Fleet ROI CSV</button>
+        <button class="btn dark" type="button" onclick="exportCSV('loans')">📊 Director Loans CSV</button>
+      </div>
+      <input id="importFile" type="file" accept=".json" style="display:none" onchange="importBackup(event)">
+    </div>
+  </div>
+
+  <nav class="nav no-print" aria-label="Primary Navigation">
+    <button class="nav-btn active" data-tab="dash" type="button" onclick="switchTab('dash')"><span class="ico">📊</span>Home</button>
+    <button class="nav-btn" data-tab="inv" type="button" onclick="switchTab('inv')"><span class="ico">🧾</span>Invoices</button>
+    <button class="nav-btn" data-tab="pur" type="button" onclick="switchTab('pur')"><span class="ico">🛒</span>Purchases</button>
+    <button class="nav-btn" data-tab="exp" type="button" onclick="switchTab('exp')"><span class="ico">💸</span>Expenses</button>
+    <button class="nav-btn" data-tab="invt" type="button" onclick="switchTab('invt')"><span class="ico">🚜</span>Fleet</button>
+    <button class="nav-btn" data-tab="fin" type="button" onclick="switchTab('fin')"><span class="ico">💰</span>Finance</button>
+    <button class="nav-btn" data-tab="rep" type="button" onclick="switchTab('rep')"><span class="ico">📑</span>Reports</button>
+    <button class="nav-btn" data-tab="set" type="button" onclick="switchTab('set')"><span class="ico">⚙️</span>Settings</button>
+  </nav>
+
+  <datalist id="itemList"></datalist>
+  <div id="printArea"></div>
+
+<script>
+(function() {
+  "use strict";
+
+  let DAYS = 1;
+  let RATE_TYPE = "Full Day";
+  let EDIT_INDEX = -1;
+
+  const DEFAULT_EQUIPMENT = [
+    { name: "Lawn mower", cost: 650, rate: 45, bond: 50, status: "Available", serial: "" },
+    { name: "Line trimmer", cost: 350, rate: 35, bond: 40, status: "Available", serial: "" },
+    { name: "Chainsaw", cost: 550, rate: 55, bond: 80, status: "Available", serial: "" },
+    { name: "Pressure washer", cost: 600, rate: 55, bond: 80, status: "Available", serial: "" },
+    { name: "Mini trailer", cost: 1800, rate: 65, bond: 100, status: "Available", serial: "" },
+    { name: "Concrete mixer", cost: 750, rate: 55, bond: 80, status: "Available", serial: "" },
+    { name: "JBL PartyBox", cost: 600, rate: 60, bond: 100, status: "Available", serial: "" },
+    { name: "Gazebo 3x3m", cost: 250, rate: 40, bond: 50, status: "Available", serial: "" },
+    { name: "Gazebo 6x3m", cost: 450, rate: 65, bond: 80, status: "Available", serial: "" }
+  ];
+
+  const DEFAULT_SETTINGS = {
+    bizName: "COMPLETE HIRE",
+    legal: "Completehire LTC Limited",
+    addr: "1 Edward Street, Pahiatua 4910",
+    phone: "022 415 5161",
+    web: "completehire.co.nz",
+    nzbn: "",
+    bank: "",
+    gstMode: "none",
+    appPinHash: "",
+    terms: "Equipment must be returned clean & fuelled. Late returns charged at daily rate. Hirer responsible for damage or loss."
+  };
+
+  const SYNC_KEYS_LIST = ["ch_settings","ch_invoices","ch_purchases","ch_expenses","ch_kmlogs","ch_fleet","ch_loans"];
+
+  function $(id) { return document.getElementById(id); }
+
+  function money(n) {
+    const v = Number(n);
+    return isNaN(v) || !isFinite(v) ? "$0.00" : "$" + v.toFixed(2);
+  }
+
+  function today() { return new Date().toISOString().slice(0, 10); }
+
+  function num(el) {
+    const v = parseFloat(el && el.value);
+    return isNaN(v) || !isFinite(v) ? 0 : v;
+  }
+
+  function escHtml(str) {
+    return String(str === undefined || str === null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function csvCell(val) {
+    let s = String(val === undefined || val === null ? "" : val);
+    if (/^[=+\-@]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+
+  function daysBetween(d1Str, d2Str) {
+    const a = new Date(d1Str + "T00:00:00");
+    const b = new Date(d2Str + "T00:00:00");
+    if (isNaN(a) || isNaN(b)) return 0;
+    return Math.max(0, Math.round((b - a) / 86400000));
+  }
+
+  function fallbackHashPin(pin) {
+    let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    const salted = "CH_PRO_SUITE_V4_" + pin;
+    for (let i = 0; i < salted.length; i++) {
+      const ch = salted.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return "fb:" + (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+  }
+
+  async function hashPinAsync(pin) {
+    const clean = String(pin || "").trim();
+    if (!clean) return "";
+    if (window.crypto && window.crypto.subtle && typeof TextEncoder !== "undefined") {
+      try {
+        const data = new TextEncoder().encode("CH_PRO_SUITE_V4_SHA256:" + clean);
+        const buf = await window.crypto.subtle.digest("SHA-256", data);
+        const bytes = Array.from(new Uint8Array(buf));
+        return "sha256:" + bytes.map(b => b.toString(16).padStart(2, "0")).join("");
+      } catch (e) {
+        return fallbackHashPin(clean);
+      }
+    }
+    return fallbackHashPin(clean);
+  }
+
+  function loadStore(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      const parsed = JSON.parse(raw);
+      return parsed !== null && parsed !== undefined ? parsed : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function saveStore(key, val) {
+    try {
+      localStorage.setItem(key, JSON.stringify(val));
+      if (window.__chDirty && SYNC_KEYS_LIST.indexOf(key) >= 0) window.__chDirty();
+      return true;
+    } catch (e) {
+      alert("Storage limit reached. Delete old receipt photos or export a backup.");
+      return false;
+    }
+  }
+
+  function getSettings() {
+    return Object.assign({}, DEFAULT_SETTINGS, loadStore("ch_settings", {}));
+  }
+
+  function checkInitialLock() {
+    const s = getSettings();
+    if (s.appPinHash) {
+      $("topLockBtn").style.display = "inline-flex";
+      $("pinLockModal").classList.add("open");
+      setTimeout(() => $("pinUnlockInput").focus(), 100);
+    } else {
+      $("topLockBtn").style.display = "none";
+      $("pinLockModal").classList.remove("open");
+    }
+  }
+
+  window.verifyAppPin = async function() {
+    const s = getSettings();
+    const entered = $("pinUnlockInput").value.trim();
+    if (!s.appPinHash) {
+      $("pinLockModal").classList.remove("open");
+      return;
+    }
+    let matches = false;
+    if (s.appPinHash.startsWith("sha256:")) {
+      const h = await hashPinAsync(entered);
+      matches = (h === s.appPinHash);
+    } else {
+      matches = (fallbackHashPin(entered) === s.appPinHash);
+    }
+    if (matches) {
+      $("pinLockModal").classList.remove("open");
+      $("pinUnlockInput").value = "";
+      $("pinErrorMsg").style.display = "none";
+    } else {
+      $("pinErrorMsg").style.display = "block";
+      $("pinUnlockInput").value = "";
+      $("pinUnlockInput").focus();
+    }
+  };
+
+  $("pinUnlockInput").addEventListener("keydown", function(e) {
+    if (e.key === "Enter") verifyAppPin();
+  });
+
+  window.lockAppNow = function() {
+    const s = getSettings();
+    if (s.appPinHash) {
+      $("pinUnlockInput").value = "";
+      $("pinErrorMsg").style.display = "none";
+      $("pinLockModal").classList.add("open");
+    }
+  };
+
+  function nextDocNumber(docType, currentInv) {
+    const prefix = docType === "Quote" ? "QT-" : "CH-";
+    const list = loadStore("ch_invoices", []);
+    const m = String(currentInv || "").match(/(\d+)/);
+    let candidate = m ? parseInt(m[1], 10) + 1 : list.length + 1;
+    const existing = new Set(list.map(x => String(x.inv || "").toUpperCase()));
+    while (existing.has((prefix + String(candidate).padStart(3, "0")).toUpperCase())) {
+      candidate++;
+    }
+    return prefix + String(candidate).padStart(3, "0");
+  }
+
+  window.switchTab = function(tabKey) {
+    const validTabs = ["dash", "inv", "pur", "exp", "invt", "fin", "rep", "set"];
+    if (!validTabs.includes(tabKey)) tabKey = "dash";
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    $("tab-" + tabKey).classList.add("active");
+    const navBtn = document.querySelector('.nav-btn[data-tab="' + tabKey + '"]');
+    if (navBtn) navBtn.classList.add("active");
+    if (tabKey === "dash") renderDashboard();
+    if (tabKey === "inv") { renderSaved(); refreshDatalists(); calc(); }
+    if (tabKey === "pur") { renderPurchases(); refreshDatalists(); }
+    if (tabKey === "exp") { renderExpenses(); renderKmLogs(); }
+    if (tabKey === "invt") renderFleet();
+    if (tabKey === "fin") { renderLoans(); $("loanDate").value = today(); $("accrueToDate").value = today(); }
+    if (tabKey === "rep") { $("repTo").value = today(); }
+    window.scrollTo(0, 0);
+  };
+
+  function applySettingsUI() {
+    const s = getSettings();
+    $("setBizName").value = s.bizName;
+    $("setLegal").value = s.legal;
+    $("setAddr").value = s.addr;
+    $("setPhone").value = s.phone;
+    $("setWeb").value = s.web;
+    $("setNzbn").value = s.nzbn;
+    $("setBank").value = s.bank;
+    $("setGstMode").value = s.gstMode;
+    $("setTerms").value = s.terms;
+    $("setAppPin").value = "";
+    $("setAppPin").placeholder = s.appPinHash ? "PIN Active (new PIN or '0000' to clear)" : "Optional 4-6 digit PIN";
+    $("topBizSub").textContent = s.legal + " • " + s.addr;
+    $("gstBadge").textContent = s.gstMode === "none" ? "NO GST" : "GST 15%";
+    $("gstRow").style.display = s.gstMode === "none" ? "none" : "flex";
+    $("topLockBtn").style.display = s.appPinHash ? "inline-flex" : "none";
+    calc();
+  }
+
+  window.saveSettings = async function() {
+    const prev = getSettings();
+    const rawPin = $("setAppPin").value.trim();
+    let newPinHash = prev.appPinHash || "";
+    if (rawPin === "0000" || rawPin.toLowerCase() === "clear") {
+      newPinHash = "";
+    } else if (rawPin.length > 0) {
+      if (!/^\d{4,6}$/.test(rawPin)) {
+        alert("App PIN must be 4 to 6 digits (or enter 0000 to remove PIN).");
+        return;
+      }
+      newPinHash = await hashPinAsync(rawPin);
+    }
+
+    const s = {
+      bizName: $("setBizName").value.trim() || "COMPLETE HIRE",
+      legal: $("setLegal").value.trim() || "Completehire LTC Limited",
+      addr: $("setAddr").value.trim(),
+      phone: $("setPhone").value.trim(),
+      web: $("setWeb").value.trim(),
+      nzbn: $("setNzbn").value.trim(),
+      bank: $("setBank").value.trim(),
+      gstMode: $("setGstMode").value,
+      appPinHash: newPinHash,
+      terms: $("setTerms").value.trim()
+    };
+    if (saveStore("ch_settings", s)) {
+      applySettingsUI();
+      renderDashboard();
+      alert("Settings saved ✓");
+    }
+  };
+
+  function refreshDatalists() {
+    const fleet = loadStore("ch_fleet", DEFAULT_EQUIPMENT);
+    const pur = loadStore("ch_purchases", []);
+    const itemNames = new Set(fleet.map(eq => eq.name));
+    pur.forEach(p => { if (p.item) itemNames.add(p.item); });
+    $("itemList").innerHTML = Array.from(itemNames).map(n => '<option value="' + escHtml(n) + '">').join("");
+
+    const invs = loadStore("ch_invoices", []);
+    const seenCust = {};
+    let custHtml = "";
+    invs.forEach(i => {
+      if (i.cname && !seenCust[i.cname.toLowerCase()]) {
+        seenCust[i.cname.toLowerCase()] = true;
+        custHtml += '<option value="' + escHtml(i.cname) + '">';
+      }
+    });
+    $("customerDatalist").innerHTML = custHtml;
+
+    const seenSup = {};
+    let supHtml = "";
+    pur.forEach(p => {
+      if (p.store && !seenSup[p.store.toLowerCase()]) {
+        seenSup[p.store.toLowerCase()] = true;
+        supHtml += '<option value="' + escHtml(p.store) + '">';
+      }
+    });
+    $("supplierDatalist").innerHTML = supHtml;
+  }
+
+  window.autoFillCustomer = function() {
+    const name = $("cname").value.trim().toLowerCase();
+    if (!name) return;
+    const invs = loadStore("ch_invoices", []);
+    const match = invs.find(i => (i.cname || "").toLowerCase() === name);
+    if (match) {
+      if (!$("cph").value) $("cph").value = match.cph || "";
+      if (!$("cemail").value) $("cemail").value = match.cemail || "";
+      if (!$("caddr").value) $("caddr").value = match.caddr || "";
+      if (!$("cid").value) $("cid").value = match.cid || "";
+    }
+  };
+
+  $("rateChips").addEventListener("click", function(e) {
+    const chip = e.target.closest(".chip");
+    if (!chip) return;
+    document.querySelectorAll("#rateChips .chip").forEach(c => c.classList.remove("on"));
+    chip.classList.add("on");
+    RATE_TYPE = chip.dataset.rate;
+    document.querySelectorAll("[data-rt]").forEach(s => s.value = RATE_TYPE);
+    calcDays();
+    calc();
+  });
+
+  function calcDays() {
+    const f = $("from").value;
+    const t = $("to").value;
+    if (f && t) {
+      const d1 = new Date(f + "T00:00:00");
+      const d2 = new Date(t + "T00:00:00");
+      if (!isNaN(d1) && !isNaN(d2)) {
+        let diff = Math.round((d2 - d1) / 86400000) + 1;
+        if (diff < 1) diff = 1;
+        DAYS = diff;
+        $("daysInfo").textContent = "📅 " + diff + " Day(s) • Default: " + RATE_TYPE;
+        document.querySelectorAll("[data-days]").forEach(i => { i.value = diff; });
+        calc();
+        return;
+      }
+    }
+    $("daysInfo").textContent = "";
+    calc();
+  }
+  $("from").addEventListener("change", calcDays);
+  $("to").addEventListener("change", calcDays);
+
+  window.addItem = function() {
+    const box = document.createElement("div");
+    box.className = "item-box";
+    box.innerHTML = `
+      <button class="remove" type="button" title="Remove">×</button>
+      <span class="label">Item (Pick from Fleet or Type)</span>
+      <input data-name class="input" list="itemList" placeholder="Select or type item...">
+      <div class="row">
+        <div>
+          <span class="label">Rate Type</span>
+          <select data-rt class="input">
+            <option>Full Day</option>
+            <option>Half Day</option>
+            <option>Weekend</option>
+          </select>
+        </div>
+        <div>
+          <span class="label">Rate $</span>
+          <input data-rate type="number" class="input" value="50" min="0" step="any">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <span class="label">Qty</span>
+          <input data-qty type="number" class="input" value="1" min="1" step="1">
+        </div>
+        <div>
+          <span class="label">Days</span>
+          <input data-days type="number" class="input" value="${DAYS}" min="1" step="1">
+        </div>
+      </div>
+      <div class="line-total" data-lt>Line Total: $0.00</div>
+    `;
+    box.querySelector("[data-rt]").value = RATE_TYPE;
+    box.querySelector(".remove").onclick = function() { box.remove(); calc(); };
+
+    box.querySelector("[data-name]").addEventListener("change", function() {
+      const val = this.value.trim().toLowerCase();
+      const fleet = loadStore("ch_fleet", DEFAULT_EQUIPMENT);
+      const eq = fleet.find(x => x.name.toLowerCase() === val);
+      if (eq) {
+        box.querySelector("[data-rate]").value = eq.rate;
+        if (num($("bond")) === 0 && eq.bond > 0) {
+          $("bond").value = eq.bond;
+          $("bondStatus").value = "Held";
+        }
+        calc();
+      }
+    });
+
+    box.querySelectorAll("input, select").forEach(function(el) {
+      el.addEventListener("input", calc);
+      el.addEventListener("change", calc);
+    });
+    $("items").appendChild(box);
+    calc();
+  };
+
+  function calc() {
+    const s = getSettings();
+    let sub = 0;
+    document.querySelectorAll(".item-box").forEach(function(b) {
+      const rate = Math.max(0, num(b.querySelector("[data-rate]")));
+      const qty = Math.max(0, num(b.querySelector("[data-qty]")));
+      const days = Math.max(1, num(b.querySelector("[data-days]")));
+      const line = rate * qty * days;
+      const lt = b.querySelector("[data-lt]");
+      if (lt) lt.textContent = "Line Total: " + money(line);
+      sub += line;
+    });
+
+    const bond = Math.max(0, num($("bond")));
+    const del = Math.max(0, num($("del")));
+    const disc = Math.max(0, num($("disc")));
+    const netHire = Math.max(0, sub + del - disc);
+
+    let gstAmt = 0;
+    let hireWithGst = netHire;
+    if (s.gstMode === "exclusive") {
+      gstAmt = netHire * 0.15;
+      hireWithGst = netHire + gstAmt;
+    } else if (s.gstMode === "inclusive") {
+      gstAmt = netHire - (netHire / 1.15);
+      hireWithGst = netHire;
+    }
+
+    const total = hireWithGst + bond;
+
+    $("sub").textContent = money(sub);
+    $("delShow").textContent = money(del);
+    $("discShow").textContent = "-" + money(disc);
+    $("gstShow").textContent = money(gstAmt);
+    $("bondShow").textContent = money(bond);
+    $("gt").textContent = money(total);
+  }
+
+  ["bond", "del", "disc"].forEach(id => {
+    $(id).addEventListener("input", calc);
+    $(id).addEventListener("change", calc);
+  });
+
+  window.updateDocPrefix = function() {
+    const type = $("docType").value;
+    const cur = $("inv").value;
+    if (type === "Quote" && cur.startsWith("CH-")) {
+      $("inv").value = cur.replace("CH-", "QT-");
+      $("invStatus").value = "Quote";
+    } else if (type === "Invoice" && cur.startsWith("QT-")) {
+      $("inv").value = cur.replace("QT-", "CH-");
+      $("invStatus").value = "Unpaid";
+    }
+  };
+
+  function getInvoiceData() {
+    const s = getSettings();
+    const items = [];
+    document.querySelectorAll(".item-box").forEach(function(b) {
+      const rate = Math.max(0, num(b.querySelector("[data-rate]")));
+      const qty = Math.max(0, num(b.querySelector("[data-qty]")));
+      const days = Math.max(1, num(b.querySelector("[data-days]")));
+      const rawRt = b.querySelector("[data-rt]").value;
+      const rt = rawRt === "Weekly" ? "Full Day" : rawRt;
+      const line = rate * qty * days;
+      items.push({
+        name: b.querySelector("[data-name]").value.trim() || "Hire Equipment",
+        rateType: rt,
+        rate: rate,
+        qty: qty,
+        days: days,
+        line: line
+      });
+    });
+    const bond = Math.max(0, num($("bond")));
+    const del = Math.max(0, num($("del")));
+    const disc = Math.max(0, num($("disc")));
+    let sub = 0;
+    items.forEach(it => sub += it.line);
+    const netHire = Math.max(0, sub + del - disc);
+
+    let gstAmt = 0;
+    let hireWithGst = netHire;
+    if (s.gstMode === "exclusive") {
+      gstAmt = netHire * 0.15;
+      hireWithGst = netHire + gstAmt;
+    } else if (s.gstMode === "inclusive") {
+      gstAmt = netHire - (netHire / 1.15);
+      hireWithGst = netHire;
+    }
+
+    return {
+      docType: $("docType").value,
+      status: $("invStatus").value,
+      payMethod: $("payMethod").value,
+      inv: ($("inv").value || "CH-001").trim(),
+      from: $("from").value,
+      to: $("to").value,
+      cname: ($("cname").value || "").trim(),
+      cph: ($("cph").value || "").trim(),
+      cemail: ($("cemail").value || "").trim(),
+      caddr: ($("caddr").value || "").trim(),
+      cid: ($("cid").value || "").trim(),
+      bond: bond,
+      bondStatus: $("bondStatus").value,
+      del: del,
+      disc: disc,
+      notes: ($("notes").value || "").trim(),
+      sub: sub,
+      gstMode: s.gstMode,
+      gstAmt: gstAmt,
+      revenue: hireWithGst,
+      total: hireWithGst + bond,
+      items: items,
+      savedAt: new Date().toISOString()
+    };
+  }
+
+  window.resetInvoiceForm = function() {
+    EDIT_INDEX = -1;
+    $("formTitle").textContent = "🧾 Create Invoice / Quote";
+    $("docType").value = "Invoice";
+    $("invStatus").value = "Unpaid";
+    $("inv").value = nextDocNumber("Invoice", "CH-000");
+    $("from").value = today();
+    $("to").value = today();
+    $("cname").value = "";
+    $("cph").value = "";
+    $("cemail").value = "";
+    $("caddr").value = "";
+    $("cid").value = "";
+    $("bond").value = 0;
+    $("bondStatus").value = "N/A";
+    $("del").value = 0;
+    $("disc").value = 0;
+    $("notes").value = "";
+    $("items").innerHTML = "";
+    addItem();
+    calcDays();
+    calc();
+  };
+
+  window.saveInvoice = function() {
+    calc();
+    const data = getInvoiceData();
+    if (!data.cname) { alert("Please enter Customer Name"); return; }
+    if (!data.items.length) { alert("Please add at least one item"); return; }
+
+    let list = loadStore("ch_invoices", []);
+    if (EDIT_INDEX >= 0 && list[EDIT_INDEX]) {
+      list[EDIT_INDEX] = data;
+    } else {
+      list = list.filter(x => x.inv !== data.inv);
+      list.unshift(data);
+    }
+    if (!saveStore("ch_invoices", list)) return;
+    renderSaved();
+    refreshDatalists();
+    renderDashboard();
+
+    $("inv").value = nextDocNumber(data.docType, data.inv);
+    EDIT_INDEX = -1;
+    $("formTitle").textContent = "🧾 Create Invoice / Quote";
+    alert(data.docType + " " + data.inv + " saved ✓");
+  };
+
+  window.togglePaidStatus = function(i) {
+    const list = loadStore("ch_invoices", []);
+    if (!list[i]) return;
+    list[i].status = list[i].status === "Paid" ? "Unpaid" : "Paid";
+    if (list[i].status === "Paid" && list[i].payMethod === "Pending") {
+      list[i].payMethod = "Bank Transfer";
+    }
+    saveStore("ch_invoices", list);
+    renderSaved();
+    renderDashboard();
+  };
+
+  window.convertQuoteToInvoice = function(i) {
+    const list = loadStore("ch_invoices", []);
+    if (!list[i]) return;
+    list[i].docType = "Invoice";
+    list[i].status = "Unpaid";
+    list[i].inv = list[i].inv.replace(/^QT-/i, "CH-");
+    saveStore("ch_invoices", list);
+    renderSaved();
+    renderDashboard();
+    alert("Converted to Invoice " + list[i].inv + " ✓");
+  };
+
+  function renderSaved() {
+    const list = loadStore("ch_invoices", []);
+    const filter = $("filterStatus").value;
+    const q = ($("searchInv").value || "").trim().toLowerCase();
+    const el = $("savedList");
+
+    const filtered = list.map((inv, idx) => ({ inv, idx })).filter(({ inv }) => {
+      if (filter !== "ALL" && inv.status !== filter) return false;
+      if (q && !(inv.inv.toLowerCase().includes(q) || (inv.cname || "").toLowerCase().includes(q))) return false;
+      return true;
+    });
+
+    if (!filtered.length) {
+      el.innerHTML = '<div class="empty">No matching records found</div>';
+      return;
+    }
+
+    el.innerHTML = filtered.map(({ inv, idx }) => {
+      const st = inv.status || "Unpaid";
+      const badgeCls = st === "Paid" ? "b-paid" : st === "Quote" ? "b-quote" : st === "Returned" ? "b-returned" : "b-unpaid";
+      return `
+        <div class="list-row">
+          <div class="list-row-main">
+            <div><strong>${escHtml(inv.inv)}</strong> • ${escHtml(inv.cname)} <span class="badge ${escHtml(badgeCls)}">${escHtml(st)}</span></div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">
+              Hire: ${money(inv.revenue !== undefined ? inv.revenue : inv.sub)} ${inv.bond ? `• Bond: ${money(inv.bond)} (${escHtml(inv.bondStatus || 'Held')})` : ''} • ${escHtml(inv.from || '')}
+            </div>
+          </div>
+          <div class="list-row-actions">
+            ${st === "Quote" ? `<button class="btn sm blue" type="button" onclick="convertQuoteToInvoice(${idx})">→ Invoice</button>` : `<button class="btn sm dark" type="button" onclick="togglePaidStatus(${idx})">${st === "Paid" ? "Mark Unpaid" : "✓ Mark Paid"}</button>`}
+            <button class="btn sm dark" type="button" onclick="loadInvoice(${idx})">Edit</button>
+            <button class="btn sm danger" type="button" onclick="deleteInvoice(${idx})">Del</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  window.loadInvoice = function(i) {
+    const list = loadStore("ch_invoices", []);
+    const inv = list[i];
+    if (!inv) return;
+    EDIT_INDEX = i;
+    $("formTitle").textContent = "✏️ Editing " + inv.inv;
+    $("docType").value = inv.docType || "Invoice";
+    $("invStatus").value = inv.status || "Unpaid";
+    $("payMethod").value = inv.payMethod || "Bank Transfer";
+    $("inv").value = inv.inv || "CH-001";
+    $("from").value = inv.from || "";
+    $("to").value = inv.to || "";
+    $("cname").value = inv.cname || "";
+    $("cph").value = inv.cph || "";
+    $("cemail").value = inv.cemail || "";
+    $("caddr").value = inv.caddr || "";
+    $("cid").value = inv.cid || "";
+    $("bond").value = inv.bond || 0;
+    $("bondStatus").value = inv.bondStatus || "N/A";
+    $("del").value = inv.del || 0;
+    $("disc").value = inv.disc || 0;
+    $("notes").value = inv.notes || "";
+    $("items").innerHTML = "";
+    (inv.items || []).forEach(it => {
+      addItem();
+      const last = $("items").lastElementChild;
+      last.querySelector("[data-name]").value = it.name;
+      last.querySelector("[data-rt]").value = it.rateType === "Weekly" ? "Full Day" : it.rateType;
+      last.querySelector("[data-rate]").value = it.rate;
+      last.querySelector("[data-qty]").value = it.qty;
+      last.querySelector("[data-days]").value = it.days;
+    });
+    calcDays();
+    calc();
+    window.scrollTo(0, 0);
+  };
+
+  window.deleteInvoice = function(i) {
+    if (!confirm("Delete this record permanently?")) return;
+    const list = loadStore("ch_invoices", []);
+    list.splice(i, 1);
+    saveStore("ch_invoices", list);
+    renderSaved();
+    renderDashboard();
+  };
+
+  function buildTextSummary(d, s) {
+    let msg = `*${s.bizName} – ${d.docType.toUpperCase()} ${d.inv}* (${d.status})\n`;
+    msg += `Customer: ${d.cname || "-"}\n`;
+    if (d.cph) msg += `Phone: ${d.cph}\n`;
+    msg += `Hire Period: ${d.from || "-"} to ${d.to || "-"}\n\n`;
+    d.items.forEach(it => {
+      msg += `• ${it.name} (${it.rateType}): ${it.qty} × ${money(it.rate)} × ${it.days}d = ${money(it.line)}\n`;
+    });
+    msg += `\nHire Subtotal: ${money(d.sub)}\n`;
+    if (d.del) msg += `Delivery: ${money(d.del)}\n`;
+    if (d.disc) msg += `Discount: -${money(d.disc)}\n`;
+    if (d.gstMode !== "none") msg += `GST (15%): ${money(d.gstAmt)}\n`;
+    if (d.bond) msg += `Refundable Bond: ${money(d.bond)}\n`;
+    msg += `*TOTAL PAYABLE: ${money(d.total)}*\n`;
+    if (s.bank) msg += `\nBank Account: ${s.bank}\nRef: ${d.inv}\n`;
+    msg += `\n${s.legal} • ${s.addr}\n${s.phone} • ${s.web}`;
+    return msg;
+  }
+
+  window.shareWhatsApp = function() {
+    calc();
+    const d = getInvoiceData();
+    const s = getSettings();
+    const msg = buildTextSummary(d, s);
+    let phone = (d.cph || "").replace(/\D/g, "");
+    if (phone.startsWith("0")) phone = "64" + phone.slice(1);
+    const url = phone
+      ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
+      : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+  };
+
+  window.shareEmail = function() {
+    calc();
+    const d = getInvoiceData();
+    const s = getSettings();
+    const subj = `${s.bizName} ${d.docType} ${d.inv} - ${d.cname}`;
+    const body = buildTextSummary(d, s).replace(/\*/g, "");
+    window.location.href = `mailto:${encodeURIComponent(d.cemail || "")}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+  };
+
+  window.doPrint = function() {
+    calc();
+    const d = getInvoiceData();
+    const s = getSettings();
+    const titleLabel = d.docType === "Quote" ? "QUOTE / ESTIMATE" : (s.gstMode === "none" ? "INVOICE" : "TAX INVOICE");
+    let rows = "";
+    d.items.forEach(it => {
+      rows += `<tr>
+        <td><strong>${escHtml(it.name)}</strong><br><small style="color:#666">${escHtml(it.rateType)}</small></td>
+        <td class="right">${escHtml(it.qty)}</td>
+        <td class="right">${money(it.rate)}</td>
+        <td class="right">${escHtml(it.days)}</td>
+        <td class="right">${money(it.line)}</td>
+      </tr>`;
+    });
+
+    $("printArea").innerHTML = `
+      <div class="p-head">
+        <div>
+          <div class="brand">COMPLETE<span>HIRE</span></div>
+          <div class="meta">${escHtml(s.legal)}<br>${escHtml(s.addr)} • Ph: ${escHtml(s.phone)}<br>${escHtml(s.web)} ${s.nzbn ? '• NZBN/IRD: ' + escHtml(s.nzbn) : ''}</div>
+        </div>
+        <div>
+          <div class="doc-badge">${escHtml(titleLabel)}</div>
+          <div class="meta" style="text-align:right;">No: <strong>${escHtml(d.inv)}</strong><br>Status: <strong>${escHtml(d.status)}</strong><br>${s.gstMode === 'none' ? 'Not GST Registered' : 'GST Registered (15%)'}</div>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div><strong>Billed To</strong>${escHtml(d.cname || "—")}<br>${escHtml(d.caddr || "")}<br>${escHtml(d.cph || "")} ${d.cemail ? '• ' + escHtml(d.cemail) : ''}</div>
+        <div><strong>Hire Schedule</strong>From: ${escHtml(d.from || "—")}<br>Return: ${escHtml(d.to || "—")}<br>${d.cid ? 'ID / Rego: ' + escHtml(d.cid) : ''}</div>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Equipment / Description</th><th class="right">Qty</th><th class="right">Rate</th><th class="right">Days</th><th class="right">Amount</th></tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+
+      <table class="totals-table" style="width:52%;margin-left:auto;">
+        <tr><td>Hire Subtotal</td><td class="right">${money(d.sub)}</td></tr>
+        ${d.del ? `<tr><td>Delivery / Pick-up</td><td class="right">${money(d.del)}</td></tr>` : ''}
+        ${d.disc ? `<tr><td>Discount</td><td class="right">-${money(d.disc)}</td></tr>` : ''}
+        ${s.gstMode !== 'none' ? `<tr><td>GST (15% ${escHtml(s.gstMode)})</td><td class="right">${money(d.gstAmt)}</td></tr>` : ''}
+        ${d.bond ? `<tr><td>Refundable Bond (${escHtml(d.bondStatus)})</td><td class="right">${money(d.bond)}</td></tr>` : ''}
+        <tr class="grand-row"><td>TOTAL PAYABLE (NZD)</td><td class="right">${money(d.total)}</td></tr>
+      </table>
+
+      ${s.bank ? `<div class="bank-box"><strong>Payment Details:</strong> Please make payment via Bank Transfer to <strong>${escHtml(s.bank)}</strong> using reference <strong>${escHtml(d.inv)}</strong>.</div>` : ''}
+      ${d.notes ? `<div style="margin-top:10px;font-size:12px;"><strong>Notes:</strong> ${escHtml(d.notes)}</div>` : ''}
+
+      <div class="terms">
+        <strong>Terms &amp; Conditions:</strong> ${escHtml(s.terms)}
+      </div>
+    `;
+    setTimeout(() => window.print(), 100);
+  };
+
+  window.calcPurPreview = function() {
+    const qty = Math.max(1, num($("purQty")));
+    const unit = Math.max(0, num($("purUnit")));
+    $("purTotal").value = (qty * unit).toFixed(2);
+  };
+
+  window.syncUnitFromTotal = function() {
+    const qty = Math.max(1, num($("purQty")));
+    const tot = Math.max(0, num($("purTotal")));
+    $("purUnit").value = (tot / qty).toFixed(2);
+  };
+
+  window.addPurchase = function() {
+    const store = ($("purStore").value || "").trim();
+    const item = ($("purItem").value || "").trim();
+    const qty = Math.max(1, num($("purQty")));
+    const total = Math.max(0, num($("purTotal")));
+    const unit = total > 0 ? total / qty : Math.max(0, num($("purUnit")));
+    const finalTotal = total > 0 ? total : qty * unit;
+    const purType = $("purType").value;
+    const pDate = $("purDate").value || today();
+    const pay = $("purPay").value;
+    const notes = ($("purNotes").value || "").trim();
+    const hireRate = Math.max(0, num($("purHireRate")));
+    const syncAll = $("purAddFleet").checked;
+
+    if (!store || !item || finalTotal <= 0) {
+      alert("Please enter Store/Supplier, Item name, and a positive amount ($).");
+      return;
+    }
+
+    const fileInput = $("purPhoto");
+    const finalizeSave = (photoData) => {
+      const purchases = loadStore("ch_purchases", []);
+      purchases.unshift({
+        date: pDate,
+        store: store,
+        item: item,
+        purType: purType,
+        qty: qty,
+        unit: unit,
+        total: finalTotal,
+        pay: pay,
+        notes: notes,
+        photo: photoData || ""
+      });
+      if (!saveStore("ch_purchases", purchases)) return;
+
+      if (syncAll) {
+        const exps = loadStore("ch_expenses", []);
+        exps.unshift({
+          date: pDate,
+          cat: purType === "Rental Fleet Asset" ? "Equipment >$1,000 (Depreciable Asset)" : "Purchases & Stock",
+          desc: `${store}: ${item} (x${qty})`,
+          amt: finalTotal,
+          receipt: photoData ? "Yes" : "Bank Statement",
+          photo: photoData || ""
+        });
+        saveStore("ch_expenses", exps);
+
+        if (purType === "Rental Fleet Asset") {
+          const fleet = loadStore("ch_fleet", DEFAULT_EQUIPMENT);
+          const idx = fleet.findIndex(eq => eq.name.toLowerCase() === item.toLowerCase());
+          if (idx >= 0) {
+            fleet[idx].cost = (fleet[idx].cost || 0) + finalTotal;
+            if (hireRate > 0) fleet[idx].rate = hireRate;
+            if (!fleet[idx].serial) fleet[idx].serial = store;
+          } else {
+            fleet.unshift({
+              name: item,
+              cost: finalTotal,
+              rate: hireRate > 0 ? hireRate : Math.max(25, Math.round(finalTotal * 0.05)),
+              bond: Math.max(40, Math.round(finalTotal * 0.1)),
+              status: "Available",
+              serial: store
+            });
+          }
+          saveStore("ch_fleet", fleet);
+        }
+      }
+
+      $("purItem").value = "";
+      $("purQty").value = "1";
+      $("purUnit").value = "0";
+      $("purTotal").value = "0";
+      $("purNotes").value = "";
+      $("purHireRate").value = "0";
+      fileInput.value = "";
+      refreshDatalists();
+      renderPurchases();
+      renderExpenses();
+      renderFleet();
+      renderDashboard();
+      alert("Purchase recorded & synced ✓");
+    };
+
+    if (fileInput.files && fileInput.files[0]) {
+      compressImageFile(fileInput.files[0], finalizeSave);
+    } else {
+      finalizeSave("");
+    }
+  };
+
+  function renderPurchases() {
+    const purchases = loadStore("ch_purchases", []);
+    const q = ($("searchPur").value || "").trim().toLowerCase();
+    const typeFilter = $("filterPurType") ? $("filterPurType").value : "ALL";
+    const listEl = $("purList");
+    const supEl = $("supplierSummary");
+
+    if (!purchases.length) {
+      supEl.innerHTML = '<div class="empty">No supplier purchases yet</div>';
+      listEl.innerHTML = '<div class="empty">No purchases recorded yet</div>';
+      return;
+    }
+
+    const byStore = {};
+    purchases.forEach(p => {
+      const k = p.store || "Unknown Supplier";
+      if (!byStore[k]) byStore[k] = { count: 0, spent: 0 };
+      byStore[k].count++;
+      byStore[k].spent += p.total || 0;
+    });
+    const sortedStores = Object.entries(byStore).sort((a, b) => b[1].spent - a[1].spent);
+    supEl.innerHTML = sortedStores.map(([stName, info]) => `
+      <div class="list-row">
+        <div class="list-row-main">
+          <div><strong>🏪 ${escHtml(stName)}</strong> <span class="badge b-info">${info.count} purchase(s)</span></div>
+        </div>
+        <div><strong style="color:var(--lime);font-size:15px;">${money(info.spent)}</strong></div>
+      </div>
+    `).join("");
+
+    const filtered = purchases.map((p, idx) => ({ p, idx })).filter(({ p }) => {
+      if (typeFilter !== "ALL" && p.purType !== typeFilter) return false;
+      if (!q) return true;
+      return (p.store || "").toLowerCase().includes(q) ||
+             (p.item || "").toLowerCase().includes(q) ||
+             (p.notes || "").toLowerCase().includes(q);
+    });
+
+    if (!filtered.length) {
+      listEl.innerHTML = '<div class="empty">No matching purchases</div>';
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(({ p, idx }) => `
+      <div class="list-row">
+        <div class="list-row-main">
+          <div><strong>${escHtml(p.item)}</strong> <span style="color:var(--lime);font-weight:800;">${money(p.total)}</span> <span class="badge b-info">${escHtml(p.purType || 'Purchase')}</span></div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px;">
+            Bought from: <strong>${escHtml(p.store)}</strong> • ${escHtml(p.date)} • Qty: ${escHtml(p.qty)} @ ${money(p.unit)} • ${escHtml(p.pay || '')}${p.notes ? ' • ' + escHtml(p.notes) : ''}
+          </div>
+        </div>
+        <div class="list-row-actions">
+          ${p.photo ? `<button class="btn sm dark" type="button" onclick="viewPurchaseReceipt(${idx})">🧾 Receipt</button>` : ''}
+          <button class="btn sm danger" type="button" onclick="deletePurchase(${idx})">Del</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  window.viewPurchaseReceipt = function(i) {
+    const purchases = loadStore("ch_purchases", []);
+    if (purchases[i]) showReceipt(purchases[i].photo);
+  };
+
+  window.deletePurchase = function(i) {
+    if (!confirm("Delete this purchase record?")) return;
+    const purchases = loadStore("ch_purchases", []);
+    purchases.splice(i, 1);
+    saveStore("ch_purchases", purchases);
+    renderPurchases();
+    renderDashboard();
+  };
+
+  function compressImageFile(file, callback) {
+    if (!file || !/^image\/(jpeg|jpg|png|webp|gif)$/i.test(file.type)) {
+      alert("Please select a valid image file (JPG, PNG, or WEBP).");
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = new Image();
+      img.onload = function() {
+        const maxW = 900;
+        const scale = img.width > maxW ? maxW / img.width : 1;
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        callback(canvas.toDataURL("image/jpeg", 0.72));
+      };
+      img.onerror = function() { alert("Unable to read image file."); };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  window.addExpense = function() {
+    const desc = $("expDesc").value.trim();
+    const amt = Math.max(0, num($("expAmt")));
+    if (!desc || amt <= 0) { alert("Enter expense description and valid amount"); return; }
+
+    const fileInput = $("expPhoto");
+    const saveRecord = (photoData) => {
+      const exps = loadStore("ch_expenses", []);
+      exps.unshift({
+        date: $("expDate").value || today(),
+        cat: $("expCat").value,
+        desc: desc,
+        amt: amt,
+        receipt: $("expRec").value,
+        photo: photoData || ""
+      });
+      if (saveStore("ch_expenses", exps)) {
+        $("expDesc").value = "";
+        $("expAmt").value = "";
+        fileInput.value = "";
+        renderExpenses();
+        renderDashboard();
+        alert("Expense saved ✓");
+      }
+    };
+
+    if (fileInput.files && fileInput.files[0]) {
+      compressImageFile(fileInput.files[0], saveRecord);
+    } else {
+      saveRecord("");
+    }
+  };
+
+  function renderExpenses() {
+    const exps = loadStore("ch_expenses", []);
+    const el = $("expList");
+    if (!exps.length) { el.innerHTML = '<div class="empty">No expenses recorded yet</div>'; return; }
+    el.innerHTML = exps.map((e, i) => `
+      <div class="list-row">
+        <div class="list-row-main">
+          <div><strong>${escHtml(e.desc)}</strong> • <span style="color:var(--danger);font-weight:800;">${money(e.amt)}</span></div>
+          <div style="font-size:11px;color:var(--muted);">${escHtml(e.date)} • ${escHtml(e.cat)} • Receipt: ${escHtml(e.receipt)}</div>
+        </div>
+        <div class="list-row-actions">
+          ${e.photo ? `<button class="btn sm dark" type="button" onclick="viewReceipt(${i})">🧾 View</button>` : ''}
+          <button class="btn sm danger" type="button" onclick="delExpense(${i})">Del</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  window.viewReceipt = function(i) {
+    const exps = loadStore("ch_expenses", []);
+    if (exps[i]) showReceipt(exps[i].photo);
+  };
+
+  window.closeReceiptModal = function() {
+    $("receiptModalImg").src = "";
+    if (receiptObjUrl) { URL.revokeObjectURL(receiptObjUrl); receiptObjUrl = null; }
+    $("receiptModal").classList.remove("open");
+  };
+
+  window.delExpense = function(i) {
+    if (!confirm("Delete expense?")) return;
+    const exps = loadStore("ch_expenses", []);
+    exps.splice(i, 1);
+    saveStore("ch_expenses", exps);
+    renderExpenses();
+    renderDashboard();
+  };
+
+  window.addKmLog = function() {
+    const purpose = $("kmPurpose").value.trim();
+    const dist = Math.max(0, num($("kmDist")));
+    const rate = parseFloat($("kmType").value) || 1.20;
+    if (!purpose || dist <= 0) { alert("Enter trip purpose and valid distance (km)"); return; }
+    const logs = loadStore("ch_kmlogs", []);
+    logs.unshift({
+      date: $("kmDate").value || today(),
+      purpose: purpose,
+      dist: dist,
+      rate: rate,
+      claim: dist * rate
+    });
+    if (saveStore("ch_kmlogs", logs)) {
+      $("kmPurpose").value = "";
+      $("kmDist").value = "";
+      renderKmLogs();
+      renderDashboard();
+    }
+  };
+
+  function renderKmLogs() {
+    const logs = loadStore("ch_kmlogs", []);
+    let totKm = 0, totClaim = 0;
+    logs.forEach(l => { totKm += l.dist || 0; totClaim += l.claim || 0; });
+    $("kmSummary").textContent = `Total Logged: ${totKm.toFixed(1)} km • IRD Deduction Claim: ${money(totClaim)}`;
+    $("kmList").innerHTML = logs.slice(0, 20).map((l, i) => `
+      <div class="list-row">
+        <div class="list-row-main">
+          <div><strong>${escHtml(l.purpose)}</strong> (${escHtml(l.dist)} km)</div>
+          <div style="font-size:11px;color:var(--muted);">${escHtml(l.date)} • @ $${Number(l.rate).toFixed(2)}/km = <span style="color:var(--lime)">${money(l.claim)}</span></div>
+        </div>
+        <button class="btn sm danger" type="button" onclick="delKm(${i})">Del</button>
+      </div>
+    `).join("");
+  }
+
+  window.delKm = function(i) {
+    const logs = loadStore("ch_kmlogs", []);
+    logs.splice(i, 1);
+    saveStore("ch_kmlogs", logs);
+    renderKmLogs();
+    renderDashboard();
+  };
+
+  window.addEquipment = function() {
+    const name = $("eqName").value.trim();
+    const cost = Math.max(0, num($("eqCost")));
+    const rate = Math.max(0, num($("eqRate")));
+    if (!name || rate <= 0) { alert("Enter equipment name and positive daily rate"); return; }
+    const fleet = loadStore("ch_fleet", DEFAULT_EQUIPMENT);
+    fleet.unshift({
+      name: name,
+      cost: cost,
+      rate: rate,
+      bond: Math.max(0, num($("eqBond"))),
+      status: $("eqStatus").value,
+      serial: $("eqSerial").value.trim()
+    });
+    if (saveStore("ch_fleet", fleet)) {
+      $("eqName").value = "";
+      $("eqCost").value = "";
+      $("eqRate").value = "";
+      $("eqBond").value = "";
+      $("eqSerial").value = "";
+      refreshDatalists();
+      renderFleet();
+      renderDashboard();
+      alert("Added to fleet ✓");
+    }
+  };
+
+  function renderFleet() {
+    const fleet = loadStore("ch_fleet", DEFAULT_EQUIPMENT);
+    const invs = loadStore("ch_invoices", []);
+    const el = $("fleetList");
+
+    if (!fleet.length) { el.innerHTML = '<div class="empty">No equipment added yet</div>'; return; }
+
+    el.innerHTML = fleet.map((eq, idx) => {
+      let earned = 0, daysHired = 0;
+      invs.forEach(inv => {
+        if (inv.status === "Quote") return;
+        (inv.items || []).forEach(it => {
+          if ((it.name || "").toLowerCase() === eq.name.toLowerCase()) {
+            earned += it.line || 0;
+            daysHired += (it.qty || 1) * (it.days || 1);
+          }
+        });
+      });
+      const pct = eq.cost > 0 ? Math.min(100, Math.round((earned / eq.cost) * 100)) : 100;
+      const breakEvenDays = eq.rate > 0 ? Math.ceil(eq.cost / eq.rate) : 0;
+      return `
+        <div class="item-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>${escHtml(eq.name)}</strong>
+            <span class="badge ${eq.status === 'Available' ? 'b-paid' : 'b-unpaid'}">${escHtml(eq.status)}</span>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px;">
+            Rate: ${money(eq.rate)}/day • Bond: ${money(eq.bond)} • Cost: ${money(eq.cost)} (Break-even: ~${breakEvenDays}d)${eq.serial ? ' • Source/ID: ' + escHtml(eq.serial) : ''}
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-top:6px;">
+            <span>Earned: <strong style="color:var(--lime)">${money(earned)}</strong> (${daysHired} hire days)</span>
+            <span>ROI: <strong>${pct}%</strong></span>
+          </div>
+          <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+          <div style="margin-top:8px;display:flex;gap:6px;">
+            <button class="btn sm dark" type="button" onclick="cycleEqStatus(${idx})">Toggle Status</button>
+            <button class="btn sm danger" type="button" onclick="delEquipment(${idx})">Remove</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  window.cycleEqStatus = function(i) {
+    const fleet = loadStore("ch_fleet", DEFAULT_EQUIPMENT);
+    if (!fleet[i]) return;
+    const order = ["Available", "Hired Out", "Maintenance"];
+    const next = order[(order.indexOf(fleet[i].status) + 1) % order.length];
+    fleet[i].status = next;
+    saveStore("ch_fleet", fleet);
+    renderFleet();
+  };
+
+  window.delEquipment = function(i) {
+    if (!confirm("Remove equipment from fleet?")) return;
+    const fleet = loadStore("ch_fleet", DEFAULT_EQUIPMENT);
+    fleet.splice(i, 1);
+    saveStore("ch_fleet", fleet);
+    refreshDatalists();
+    renderFleet();
+    renderDashboard();
+  };
+
+  // ========== DIRECTOR LOAN FUNCTIONS ==========
+  window.addDirectorLoan = function() {
+    const amount = Math.max(0, num($("loanAmount")));
+    const rate = Math.max(0, num($("loanRate")));
+    const date = $("loanDate").value || today();
+    const director = ($("loanDirector").value || "Director").trim();
+    const notes = ($("loanNotes").value || "").trim();
+
+    if (amount <= 0) {
+      alert("Please enter a positive loan amount.");
+      return;
+    }
+
+    const loans = loadStore("ch_loans", []);
+    const id = "LN-" + Date.now().toString(36).toUpperCase();
+    loans.unshift({
+      id: id,
+      date: date,
+      director: director,
+      principal: amount,
+      rate: rate,
+      accruedInterest: 0,
+      lastAccrualDate: date,
+      notes: notes,
+      repayments: [],
+      status: "Active"
+    });
+    if (saveStore("ch_loans", loans)) {
+      $("loanAmount").value = "";
+      $("loanRate").value = "0";
+      $("loanNotes").value = "";
+      renderLoans();
+      renderDashboard();
+      alert("Director Loan " + id + " recorded ✓");
+    }
+  };
+
+  function getLoanBalance(loan) {
+    const repaid = (loan.repayments || []).reduce((s, r) => s + (r.amount || 0), 0);
+    return Math.max(0, (loan.principal || 0) + (loan.accruedInterest || 0) - repaid);
+  }
+
+  function renderLoans() {
+    const loans = loadStore("ch_loans", []);
+    const el = $("loanList");
+    if (!loans.length) {
+      el.innerHTML = '<div class="empty">No director loans recorded yet</div>';
+      return;
+    }
+
+    el.innerHTML = loans.map((loan, idx) => {
+      const bal = getLoanBalance(loan);
+      return `
+        <div class="item-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>${escHtml(loan.id)} • ${escHtml(loan.director)}</strong>
+            <span class="badge b-loan">${escHtml(loan.status || "Active")}</span>
+          </div>
+          <div style="font-size:12px;color:var(--muted);margin-top:4px;">
+            Start: ${escHtml(loan.date)} • Rate: ${Number(loan.rate || 0).toFixed(2)}% p.a. • Last Accrual: ${escHtml(loan.lastAccrualDate || loan.date)}
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-top:8px;">
+            <span>Principal: <strong>${money(loan.principal)}</strong></span>
+            <span>Accrued Interest: <strong style="color:var(--warn)">${money(loan.accruedInterest || 0)}</strong></span>
+          </div>
+          <div style="font-size:15px;font-weight:800;color:var(--lime);margin-top:4px;">
+            Outstanding Balance: ${money(bal)}
+          </div>
+          ${loan.notes ? `<div style="font-size:11px;color:var(--muted);margin-top:4px;">${escHtml(loan.notes)}</div>` : ''}
+          <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn sm dark" type="button" onclick="promptRepayment(${idx})">Record Repayment</button>
+            <button class="btn sm danger" type="button" onclick="deleteLoan(${idx})">Delete</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  window.promptRepayment = function(idx) {
+    const loans = loadStore("ch_loans", []);
+    if (!loans[idx]) return;
+    const bal = getLoanBalance(loans[idx]);
+    const amtStr = prompt("Enter repayment amount (NZD). Current balance: " + money(bal));
+    if (amtStr === null) return;
+    const amt = parseFloat(amtStr);
+    if (isNaN(amt) || amt <= 0) {
+      alert("Invalid amount");
+      return;
+    }
+    if (!loans[idx].repayments) loans[idx].repayments = [];
+    loans[idx].repayments.push({
+      date: today(),
+      amount: amt
+    });
+    if (getLoanBalance(loans[idx]) <= 0.01) {
+      loans[idx].status = "Fully Repaid";
+    }
+    saveStore("ch_loans", loans);
+    renderLoans();
+    renderDashboard();
+    alert("Repayment of " + money(amt) + " recorded ✓");
+  };
+
+  window.deleteLoan = function(idx) {
+    if (!confirm("Delete this loan record permanently?")) return;
+    const loans = loadStore("ch_loans", []);
+    loans.splice(idx, 1);
+    saveStore("ch_loans", loans);
+    renderLoans();
+    renderDashboard();
+  };
+
+  window.accrueAllInterest = function() {
+    const toDate = $("accrueToDate").value || today();
+    const loans = loadStore("ch_loans", []);
+    if (!loans.length) {
+      alert("No loans to accrue interest on.");
+      return;
+    }
+
+    let totalInterest = 0;
+    const details = [];
+
+    loans.forEach((loan, idx) => {
+      if ((loan.status || "Active") === "Fully Repaid") return;
+      const fromDate = loan.lastAccrualDate || loan.date;
+      const days = daysBetween(fromDate, toDate);
+      if (days <= 0) return;
+
+      const principalForInterest = Math.max(0, (loan.principal || 0) - (loan.repayments || []).reduce((s, r) => s + (r.amount || 0), 0));
+      if (principalForInterest <= 0) return;
+
+      const interest = principalForInterest * (Number(loan.rate || 0) / 100) * (days / 365);
+      if (interest < 0.01) return;
+
+      loan.accruedInterest = (loan.accruedInterest || 0) + interest;
+      loan.lastAccrualDate = toDate;
+      totalInterest += interest;
+      details.push(`${loan.id}: ${money(interest)} (${days} days @ ${loan.rate}%)`);
+    });
+
+    if (totalInterest < 0.01) {
+      alert("No interest to accrue (check dates or rates).");
+      return;
+    }
+
+    // Post as expense
+    const exps = loadStore("ch_expenses", []);
+    exps.unshift({
+      date: toDate,
+      cat: "Director Loan Interest",
+      desc: "Interest accrued on Director Loan(s) to " + toDate,
+      amt: Math.round(totalInterest * 100) / 100,
+      receipt: "System Accrual",
+      photo: ""
+    });
+    saveStore("ch_expenses", exps);
+    saveStore("ch_loans", loans);
+
+    $("accruePreview").textContent = "Accrued " + money(totalInterest) + " • " + details.join(" | ");
+    renderLoans();
+    renderExpenses();
+    renderDashboard();
+    alert("Interest accrued: " + money(totalInterest) + "\nPosted as expense ✓");
+  };
+
+  // ========== REPORTS ==========
+  window.toggleCustomDates = function() {
+    const p = $("repPeriod").value;
+    $("customDateRow").style.display = (p === "custom" || p === "asat") ? "flex" : "none";
+  };
+
+  function getPeriodRange(period) {
+    const now = new Date();
+    let from = null, to = null;
+
+    if (period === "all") {
+      from = "2000-01-01";
+      to = today();
+    } else if (period === "month") {
+      from = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-01";
+      to = today();
+    } else if (period === "taxyear") {
+      const tyStartYear = now.getMonth() >= 3 ? now.getFullYear() : now.getFullYear() - 1;
+      from = tyStartYear + "-04-01";
+      to = (tyStartYear + 1) + "-03-31";
+    } else if (period === "prevtaxyear") {
+      const tyStartYear = now.getMonth() >= 3 ? now.getFullYear() - 1 : now.getFullYear() - 2;
+      from = tyStartYear + "-04-01";
+      to = (tyStartYear + 1) + "-03-31";
+    } else if (period === "custom") {
+      from = $("repFrom").value || "2000-01-01";
+      to = $("repTo").value || today();
+    } else if (period === "asat") {
+      from = "2000-01-01";
+      to = $("repTo").value || today();
+    }
+    return { from, to };
+  }
+
+  function inRange(dateStr, from, to) {
+    if (!dateStr) return false;
+    return dateStr >= from && dateStr <= to;
+  }
+
+  window.generateReports = function() {
+    const period = $("repPeriod").value;
+    const { from, to } = getPeriodRange(period);
+    if (!from || !to) {
+      alert("Please select valid dates.");
+      return;
+    }
+
+    const invs = loadStore("ch_invoices", []);
+    const exps = loadStore("ch_expenses", []);
+    const kms = loadStore("ch_kmlogs", []);
+    const purs = loadStore("ch_purchases", []);
+    const loans = loadStore("ch_loans", []);
+    const fleet = loadStore("ch_fleet", DEFAULT_EQUIPMENT);
+
+    // Revenue
+    let paidRev = 0, unpaidRev = 0;
+    invs.forEach(inv => {
+      if (inv.status === "Quote") return;
+      const rev = inv.revenue !== undefined ? inv.revenue : (inv.sub || 0);
+      const d = inv.from || inv.savedAt?.slice(0,10) || "";
+      if (inRange(d, from, to)) {
+        if (inv.status === "Paid" || inv.status === "Returned") paidRev += rev;
+        else if (inv.status === "Unpaid") unpaidRev += rev;
+      }
+    });
+
+    // Expenses (including interest & km)
+    let totalExp = 0;
+    const expByCat = {};
+    exps.forEach(e => {
+      if (inRange(e.date, from, to)) {
+        totalExp += e.amt || 0;
+        const cat = e.cat || "Other";
+        expByCat[cat] = (expByCat[cat] || 0) + (e.amt || 0);
+      }
+    });
+    kms.forEach(k => {
+      if (inRange(k.date, from, to)) {
+        totalExp += k.claim || 0;
+        expByCat["Vehicle Kilometre Claim (IRD)"] = (expByCat["Vehicle Kilometre Claim (IRD)"] || 0) + (k.claim || 0);
+      }
+    });
+
+    // Purchases
+    let totalPur = 0;
+    purs.forEach(p => {
+      if (inRange(p.date, from, to)) totalPur += p.total || 0;
+    });
+
+    const netProfit = paidRev - totalExp;
+    const s = getSettings();
+
+    // P&L HTML
+    let plHtml = `
+      <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">
+        Period: <strong>${escHtml(from)}</strong> to <strong>${escHtml(to)}</strong> • ${escHtml(s.legal)}
+      </div>
+      <div class="report-section">
+        <h4>Revenue</h4>
+        <table class="report-table">
+          <tr><td>Paid Hire Revenue</td><td class="right">${money(paidRev)}</td></tr>
+          <tr><td>Unpaid Receivables (not yet recognised)</td><td class="right">${money(unpaidRev)}</td></tr>
+          <tr class="total-row"><td>Total Recognised Revenue</td><td class="right">${money(paidRev)}</td></tr>
+        </table>
+      </div>
+      <div class="report-section">
+        <h4>Expenses</h4>
+        <table class="report-table">
+    `;
+    Object.keys(expByCat).sort().forEach(cat => {
+      plHtml += `<tr><td>${escHtml(cat)}</td><td class="right">${money(expByCat[cat])}</td></tr>`;
+    });
+    if (Object.keys(expByCat).length === 0) {
+      plHtml += `<tr><td colspan="2" class="empty">No expenses in this period</td></tr>`;
+    }
+    plHtml += `
+          <tr class="total-row"><td>Total Expenses</td><td class="right">${money(totalExp)}</td></tr>
+        </table>
+      </div>
+      <div class="report-section">
+        <h4>Net Result</h4>
+        <table class="report-table">
+          <tr class="total-row"><td>Net Profit / (Loss) before Tax</td><td class="right">${money(netProfit)}</td></tr>
+        </table>
+      </div>
+    `;
+    $("plContent").innerHTML = plHtml;
+
+    // Debit / Credit high-level
+    let fleetVal = 0;
+    fleet.forEach(eq => fleetVal += eq.cost || 0);
+
+    let loanBal = 0;
+    loans.forEach(l => loanBal += getLoanBalance(l));
+
+    let dcHtml = `
+      <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">
+        As at / Period ending: <strong>${escHtml(to)}</strong> (simplified view – not a full Balance Sheet)
+      </div>
+      <div class="grid-2">
+        <div class="report-section">
+          <h4>Debit Side (Assets / Costs)</h4>
+          <table class="report-table">
+            <tr><td>Fleet / Equipment (at cost)</td><td class="right">${money(fleetVal)}</td></tr>
+            <tr><td>Purchases & Stock (period)</td><td class="right">${money(totalPur)}</td></tr>
+            <tr><td>Operating Expenses (period)</td><td class="right">${money(totalExp)}</td></tr>
+            <tr><td>Unpaid Receivables</td><td class="right">${money(unpaidRev)}</td></tr>
+          </table>
+        </div>
+        <div class="report-section">
+          <h4>Credit Side (Liabilities / Equity)</h4>
+          <table class="report-table">
+            <tr><td>Director Loans Outstanding</td><td class="right">${money(loanBal)}</td></tr>
+            <tr><td>Paid Revenue (period)</td><td class="right">${money(paidRev)}</td></tr>
+            <tr><td>Net Profit / (Loss)</td><td class="right">${money(netProfit)}</td></tr>
+          </table>
+        </div>
+      </div>
+      <p style="font-size:11px;color:var(--muted);margin-top:8px;">
+        Note: This is a management summary only. For formal IRD / accountant use, export CSVs and provide to your accountant.
+      </p>
+    `;
+    $("dcContent").innerHTML = dcHtml;
+
+    // Loan report
+    let loanHtml = "";
+    if (!loans.length) {
+      loanHtml = '<div class="empty">No director loans</div>';
+    } else {
+      loanHtml = `<table class="report-table"><thead><tr><th>Loan ID</th><th>Director</th><th>Principal</th><th>Accrued Int.</th><th>Balance</th><th>Rate</th></tr></thead><tbody>`;
+      loans.forEach(l => {
+        loanHtml += `<tr>
+          <td>${escHtml(l.id)}</td>
+          <td>${escHtml(l.director)}</td>
+          <td class="right">${money(l.principal)}</td>
+          <td class="right">${money(l.accruedInterest || 0)}</td>
+          <td class="right"><strong>${money(getLoanBalance(l))}</strong></td>
+          <td class="right">${Number(l.rate || 0).toFixed(2)}%</td>
+        </tr>`;
+      });
+      loanHtml += `</tbody></table>`;
+    }
+    $("loanReportContent").innerHTML = loanHtml;
+
+    $("reportOutput").style.display = "block";
+  };
+
+  window.printReport = function() {
+    if ($("reportOutput").style.display === "none") {
+      alert("Please generate the report first.");
+      return;
+    }
+    const s = getSettings();
+    const pl = $("plContent").innerHTML;
+    const dc = $("dcContent").innerHTML;
+    const ln = $("loanReportContent").innerHTML;
+    $("printArea").innerHTML = `
+      <div class="p-head">
+        <div>
+          <div class="brand">COMPLETE<span>HIRE</span></div>
+          <div class="meta">${escHtml(s.legal)}<br>${escHtml(s.addr)}</div>
+        </div>
+        <div>
+          <div class="doc-badge">PROFIT &amp; LOSS + SUMMARY</div>
+          <div class="meta" style="text-align:right;">Generated: ${today()}</div>
+        </div>
+      </div>
+      <h3 style="margin:16px 0 8px;">Profit &amp; Loss</h3>
+      ${pl}
+      <h3 style="margin:20px 0 8px;">Debit / Credit Summary</h3>
+      ${dc}
+      <h3 style="margin:20px 0 8px;">Director Loan Position</h3>
+      ${ln}
+    `;
+    setTimeout(() => window.print(), 150);
+  };
+
+  function inPeriod(dateStr, period) {
+    if (!dateStr || period === "all") return true;
+    const d = new Date(dateStr + "T00:00:00");
+    if (isNaN(d)) return true;
+    const now = new Date();
+    if (period === "month") {
+      return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+    }
+    if (period === "taxyear") {
+      const tyStartYear = now.getMonth() >= 3 ? now.getFullYear() : now.getFullYear() - 1;
+      const start = new Date(tyStartYear, 3, 1);
+      const end = new Date(tyStartYear + 1, 2, 31, 23, 59, 59);
+      return d >= start && d <= end;
+    }
+    return true;
+  }
+
+  function renderDashboard() {
+    const period = $("dashPeriod").value;
+    const invs = loadStore("ch_invoices", []);
+    const exps = loadStore("ch_expenses", []);
+    const kms = loadStore("ch_kmlogs", []);
+    const purs = loadStore("ch_purchases", []);
+    const fleet = loadStore("ch_fleet", DEFAULT_EQUIPMENT);
+    const loans = loadStore("ch_loans", []);
+
+    let paidRev = 0, paidCount = 0, unpaidRev = 0, unpaidCount = 0, total12mRev = 0;
+    const actionItems = [];
+
+    invs.forEach((inv, idx) => {
+      const rev = inv.revenue !== undefined ? inv.revenue : (inv.sub || 0);
+      if (inv.status !== "Quote") total12mRev += rev;
+
+      if (inPeriod(inv.from, period)) {
+        if (inv.status === "Paid" || inv.status === "Returned") {
+          paidRev += rev;
+          paidCount++;
+        } else if (inv.status === "Unpaid") {
+          unpaidRev += rev;
+          unpaidCount++;
+        }
+      }
+      if (inv.status === "Unpaid" || inv.bondStatus === "Held") {
+        actionItems.push({ inv, idx });
+      }
+    });
+
+    let purTot = 0, purCount = 0;
+    purs.forEach(p => {
+      if (inPeriod(p.date, period)) {
+        purTot += p.total || 0;
+        purCount++;
+      }
+    });
+
+    let expTot = 0;
+    exps.forEach(e => { if (inPeriod(e.date, period)) expTot += e.amt || 0; });
+    kms.forEach(k => { if (inPeriod(k.date, period)) expTot += k.claim || 0; });
+
+    let loanBal = 0;
+    loans.forEach(l => loanBal += getLoanBalance(l));
+
+    const profit = paidRev - expTot;
+    const margin = paidRev > 0 ? Math.round((profit / paidRev) * 100) : 0;
+
+    $("stRev").textContent = money(paidRev);
+    $("stRevSub").textContent = paidCount + " paid invoice(s)";
+    $("stUnpaid").textContent = money(unpaidRev);
+    $("stUnpaidSub").textContent = unpaidCount + " unpaid invoice(s)";
+    $("stPur").textContent = money(purTot);
+    $("stPurSub").textContent = purCount + " purchase order(s)";
+    $("stExp").textContent = money(expTot);
+    $("stProfit").textContent = money(profit);
+    $("stProfit").style.color = profit >= 0 ? "var(--lime)" : "var(--danger)";
+    $("stMargin").textContent = "Net Margin: " + margin + "%";
+    $("stLoanBal").textContent = money(loanBal);
+    $("stLoanSub").textContent = loans.length + " loan(s)";
+
+    const gstPct = Math.min(100, Math.round((total12mRev / 60000) * 100));
+    $("gstProgTxt").textContent = `${money(total12mRev)} / $60,000 (${gstPct}%)`;
+    $("gstProgBar").style.width = gstPct + "%";
+    const alertEl = $("gstThresholdAlert");
+    if (total12mRev >= 48000 && getSettings().gstMode === "none") {
+      alertEl.style.display = "block";
+      alertEl.textContent = "⚠️ Heads up: Your turnover is approaching NZ IRD's $60,000 compulsory GST registration threshold.";
+    } else {
+      alertEl.style.display = "none";
+    }
+
+    const actEl = $("dashActionList");
+    if (!actionItems.length) {
+      actEl.innerHTML = '<div class="empty">No unpaid invoices or held bonds right now ✓</div>';
+    } else {
+      actEl.innerHTML = actionItems.slice(0, 10).map(({ inv, idx }) => `
+        <div class="list-row">
+          <div class="list-row-main">
+            <div><strong>${escHtml(inv.inv)}</strong> – ${escHtml(inv.cname)}</div>
+            <div style="font-size:11px;color:var(--muted);">
+              ${inv.status === 'Unpaid' ? 'Unpaid: ' + money(inv.total) : 'Paid'} • Bond: ${escHtml(inv.bondStatus || 'N/A')} (${money(inv.bond)})
+            </div>
+          </div>
+          <div class="list-row-actions">
+            ${inv.status === 'Unpaid' ? `<button class="btn sm green" type="button" onclick="togglePaidStatus(${idx})">Mark Paid</button>` : ''}
+            <button class="btn sm dark" type="button" onclick="switchTab('inv');loadInvoice(${idx})">Open</button>
+          </div>
+        </div>
+      `).join("");
+    }
+  }
+
+  window.exportCSV = function(type) {
+    let csv = "";
+    if (type === "invoices") {
+      const invs = loadStore("ch_invoices", []);
+      csv = "InvoiceNo,Type,Status,Customer,Phone,Email,HireFrom,ReturnTo,HireRevenue,GST,Bond,BondStatus,TotalPayable,PaymentMethod\n";
+      invs.forEach(i => {
+        csv += [
+          csvCell(i.inv), csvCell(i.docType), csvCell(i.status), csvCell(i.cname),
+          csvCell(i.cph), csvCell(i.cemail), csvCell(i.from), csvCell(i.to),
+          csvCell(((i.revenue !== undefined ? i.revenue : i.sub) || 0).toFixed(2)),
+          csvCell((i.gstAmt || 0).toFixed(2)), csvCell((i.bond || 0).toFixed(2)),
+          csvCell(i.bondStatus), csvCell((i.total || 0).toFixed(2)), csvCell(i.payMethod)
+        ].join(",") + "\n";
+      });
+    } else if (type === "purchases") {
+      const purs = loadStore("ch_purchases", []);
+      csv = "Date,StoreSupplier,ItemBought,PurchaseType,Qty,UnitPriceNZD,TotalPaidNZD,PaymentMethod,Notes\n";
+      purs.forEach(p => {
+        csv += [
+          csvCell(p.date), csvCell(p.store), csvCell(p.item), csvCell(p.purType),
+          csvCell(p.qty || 1), csvCell((p.unit || 0).toFixed(2)), csvCell((p.total || 0).toFixed(2)),
+          csvCell(p.pay), csvCell(p.notes)
+        ].join(",") + "\n";
+      });
+    } else if (type === "fleet") {
+      const fleet = loadStore("ch_fleet", DEFAULT_EQUIPMENT);
+      const invs = loadStore("ch_invoices", []);
+      csv = "EquipmentName,PurchaseCostNZD,DailyRateNZD,DefaultBondNZD,Status,SourceOrSerial,EarnedRevenueNZD\n";
+      fleet.forEach(eq => {
+        let earned = 0;
+        invs.forEach(inv => {
+          if (inv.status === "Quote") return;
+          (inv.items || []).forEach(it => {
+            if ((it.name || "").toLowerCase() === eq.name.toLowerCase()) earned += it.line || 0;
+          });
+        });
+        csv += [
+          csvCell(eq.name), csvCell((eq.cost || 0).toFixed(2)), csvCell((eq.rate || 0).toFixed(2)),
+          csvCell((eq.bond || 0).toFixed(2)), csvCell(eq.status), csvCell(eq.serial),
+          csvCell(earned.toFixed(2))
+        ].join(",") + "\n";
+      });
+    } else if (type === "loans") {
+      const loans = loadStore("ch_loans", []);
+      csv = "LoanID,Date,Director,Principal,InterestRate,AccruedInterest,OutstandingBalance,Status,Notes\n";
+      loans.forEach(l => {
+        csv += [
+          csvCell(l.id), csvCell(l.date), csvCell(l.director),
+          csvCell((l.principal || 0).toFixed(2)), csvCell((l.rate || 0).toFixed(2)),
+          csvCell((l.accruedInterest || 0).toFixed(2)), csvCell(getLoanBalance(l).toFixed(2)),
+          csvCell(l.status), csvCell(l.notes)
+        ].join(",") + "\n";
+      });
+    } else {
+      const exps = loadStore("ch_expenses", []);
+      const kms = loadStore("ch_kmlogs", []);
+      csv = "Date,Category,Description,AmountNZD,ReceiptStatus\n";
+      exps.forEach(e => {
+        csv += [
+          csvCell(e.date), csvCell(e.cat), csvCell(e.desc),
+          csvCell((e.amt || 0).toFixed(2)), csvCell(e.receipt)
+        ].join(",") + "\n";
+      });
+      kms.forEach(k => {
+        csv += [
+          csvCell(k.date), csvCell("Vehicle Kilometre Claim (IRD)"),
+          csvCell(`${k.purpose} (${k.dist} km @ $${k.rate}/km)`),
+          csvCell((k.claim || 0).toFixed(2)), csvCell("Logbook")
+        ].join(",") + "\n";
+      });
+    }
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `CompleteHire_${type}_${today()}.csv`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+
+  window.exportBackup = async function() {
+    const dump = buildSnapshot();
+    dump.version = "v5";
+    // Make the backup self-contained: turn cloud photo references back into embedded images
+    let missing = 0;
+    for (const key of ["purchases", "expenses"]) {
+      for (const rec of dump[key]) {
+        if (rec && typeof rec.photo === "string" && /^ref:[a-f0-9]{64}$/.test(rec.photo)) {
+          try {
+            const r = await fetch("/api/photo/" + rec.photo.slice(4));
+            if (!r.ok) throw new Error("x");
+            rec.photo = await blobToDataUrl(await r.blob());
+          } catch (e) { missing++; }
+        }
+      }
+    }
+    if (missing && !confirm(missing + " receipt photo(s) could not be downloaded (offline?). Save the backup anyway?")) return;
+    downloadJson(dump, `CompleteHire_v5_Backup_${today()}.json`);
+  };
+
+  window.importBackup = function(ev) {
+    const file = ev.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const data = JSON.parse(e.target.result);
+        if (!data || typeof data !== "object" || Array.isArray(data)) { alert("Invalid backup format"); return; }
+        if (!confirm("Restore this backup? It will REPLACE the data currently in the app and in the cloud (the cloud keeps a safety copy of the previous data).")) { ev.target.value = ""; return; }
+        syncState.forceNext = true;
+        if (data.settings && typeof data.settings === "object") saveStore("ch_settings", data.settings);
+        if (Array.isArray(data.invoices)) saveStore("ch_invoices", data.invoices);
+        if (Array.isArray(data.purchases)) saveStore("ch_purchases", data.purchases);
+        if (Array.isArray(data.expenses)) saveStore("ch_expenses", data.expenses);
+        if (Array.isArray(data.kmlogs)) saveStore("ch_kmlogs", data.kmlogs);
+        if (Array.isArray(data.fleet)) saveStore("ch_fleet", data.fleet);
+        if (Array.isArray(data.loans)) saveStore("ch_loans", data.loans);
+        $("cloudWelcomeModal").classList.remove("open");
+        applySettingsUI();
+        refreshDatalists();
+        renderDashboard();
+        alert("Backup restored successfully ✓ – uploading to the cloud now.");
+      } catch (err) {
+        alert("Invalid backup file");
+      }
+      ev.target.value = "";
+    };
+    reader.readAsText(file);
+  };
+
+  // ===================== v5: CLOUD SYNC (Cloudflare Worker + KV) =====================
+  const META_KEY = "ch_sync_meta";
+  const syncState = { enabled: false, busy: false, again: false, timer: null, version: 0, forceNext: false, status: "connecting", lastSync: "", lastErr: "", rev: 0, booting: false };
+  let receiptObjUrl = null;
+  let appStarted = false;
+
+  function getMeta() {
+    try { return JSON.parse(localStorage.getItem(META_KEY)) || { rev: 0, dirty: false }; } catch (e) { return { rev: 0, dirty: false }; }
+  }
+  function setMeta(m) { try { localStorage.setItem(META_KEY, JSON.stringify(m)); } catch (e) {} }
+
+  function buildSnapshot() {
+    return {
+      exportedAt: new Date().toISOString(),
+      version: "v5",
+      settings: getSettings(),
+      invoices: loadStore("ch_invoices", []),
+      purchases: loadStore("ch_purchases", []),
+      expenses: loadStore("ch_expenses", []),
+      kmlogs: loadStore("ch_kmlogs", []),
+      fleet: loadStore("ch_fleet", DEFAULT_EQUIPMENT),
+      loans: loadStore("ch_loans", [])
+    };
+  }
+
+  function applySnapshot(d) {
+    const map = { settings: "ch_settings", invoices: "ch_invoices", purchases: "ch_purchases", expenses: "ch_expenses", kmlogs: "ch_kmlogs", fleet: "ch_fleet", loans: "ch_loans" };
+    Object.keys(map).forEach(function(k) {
+      if (d[k] !== undefined && d[k] !== null) {
+        try { localStorage.setItem(map[k], JSON.stringify(d[k])); }
+        catch (e) { alert("This device's storage is full – could not cache all data locally."); }
+      }
+    });
+  }
+
+  function localHasData() {
+    if (localStorage.getItem("ch_settings") || localStorage.getItem("ch_fleet")) return true;
+    return ["ch_invoices", "ch_purchases", "ch_expenses", "ch_kmlogs", "ch_loans"].some(function(k) {
+      const v = loadStore(k, []);
+      return Array.isArray(v) && v.length > 0;
+    });
+  }
+
+  function downloadJson(obj, filename) {
+    const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = filename; a.click();
+    setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function blobToDataUrl(blob) {
+    return new Promise(function(resolve, reject) {
+      const r = new FileReader();
+      r.onload = function() { resolve(r.result); };
+      r.onerror = reject;
+      r.readAsDataURL(blob);
+    });
+  }
+
+  function dataUrlToBlob(u) {
+    const m = /^data:(image\/(?:jpe?g|png|webp|gif));base64,(.*)$/i.exec(u);
+    if (!m) return null;
+    const bin = atob(m[2]);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    let type = m[1].toLowerCase();
+    if (type === "image/jpg") type = "image/jpeg";
+    return new Blob([arr], { type: type });
+  }
+
+  async function sha256hex(str) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(function(b) { return b.toString(16).padStart(2, "0"); }).join("");
+  }
+
+  // ---------- status UI ----------
+  function setStatus(state, msg) {
+    syncState.status = state;
+    if (msg !== undefined) syncState.lastErr = msg;
+    const map = {
+      ok: ["ok", "☁️ Synced"],
+      busy: ["busy", "⏳ Saving…"],
+      connecting: ["busy", "☁️ Connecting…"],
+      off: ["off", "📴 Offline – saved on device"],
+      err: ["err", "⚠️ Sync error – tap"],
+      auth: ["err", "🔑 Sign in"]
+    };
+    const p = $("syncPill");
+    const v = map[state] || map.err;
+    if (p) { p.className = "sync-pill " + v[0]; p.textContent = v[1]; }
+    renderCloudInfo();
+  }
+
+  function renderCloudInfo() {
+    const el = $("cloudInfo");
+    if (!el) return;
+    const m = getMeta();
+    const last = syncState.lastSync ? new Date(syncState.lastSync).toLocaleString() : "—";
+    el.innerHTML =
+      "Status: <b>" + escHtml(syncState.status) + "</b><br>" +
+      "Cloud revision: <b>" + escHtml(m.rev) + "</b> • Last synced: <b>" + escHtml(last) + "</b><br>" +
+      "Changes waiting to upload: <b>" + (m.dirty ? "Yes" : "No") + "</b>" +
+      (syncState.lastErr ? "<br><span style=\"color:var(--danger)\">" + escHtml(syncState.lastErr) + "</span>" : "");
+  }
+
+  // ---------- network ----------
+  async function cloudFetch(path, opts) {
+    const res = await fetch(path, Object.assign({ credentials: "same-origin", cache: "no-store" }, opts || {}));
+    if (res.status === 401) {
+      syncState.enabled = false;
+      setStatus("auth");
+      showLogin();
+      throw new Error("auth");
+    }
+    return res;
+  }
+
+  function showLogin() {
+    $("cloudLoginModal").classList.add("open");
+    setTimeout(function() { $("cloudKeyInput").focus(); }, 100);
+  }
+
+  async function doLogin() {
+    const key = $("cloudKeyInput").value.trim();
+    const err = $("cloudLoginErr");
+    err.style.display = "none";
+    try {
+      const res = await fetch("/api/login", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ key: key }) });
+      if (res.ok) {
+        $("cloudKeyInput").value = "";
+        $("cloudLoginModal").classList.remove("open");
+        cloudBoot();
+        return;
+      }
+      err.textContent = res.status === 401 ? "Wrong password." : "Server error (" + res.status + ").";
+    } catch (e) {
+      err.textContent = "Cannot reach the server. Check your internet connection.";
+    }
+    err.style.display = "block";
+  }
+
+  // ---------- receipt photos: stored as separate objects in the bucket ----------
+  async function externalizePhotos() {
+    const keys = ["ch_purchases", "ch_expenses"];
+    const done = {};
+    for (const key of keys) {
+      const list = loadStore(key, []);
+      for (const rec of list) {
+        if (rec && typeof rec.photo === "string" && rec.photo.indexOf("data:image/") === 0 && !done[rec.photo]) {
+          const blob = dataUrlToBlob(rec.photo);
+          if (!blob) continue;
+          const id = await sha256hex(rec.photo);
+          const r = await cloudFetch("/api/photo/" + id, { method: "PUT", headers: { "content-type": blob.type }, body: blob });
+          if (!r.ok) throw new Error("Photo upload failed (" + r.status + ")");
+          done[rec.photo] = id;
+        }
+      }
+    }
+    if (!Object.keys(done).length) return;
+    // synchronous rewrite (no awaits) so it cannot race with user edits
+    for (const key of keys) {
+      const list = loadStore(key, []);
+      let changed = false;
+      list.forEach(function(rec) {
+        if (rec && typeof rec.photo === "string" && done[rec.photo]) { rec.photo = "ref:" + done[rec.photo]; changed = true; }
+      });
+      if (changed) { try { localStorage.setItem(key, JSON.stringify(list)); } catch (e) {} }
+    }
+  }
+
+  async function showReceipt(photo) {
+    if (typeof photo !== "string") return;
+    if (/^data:image\/(jpeg|jpg|png|webp|gif);base64,/i.test(photo)) {
+      $("receiptModalImg").src = photo;
+      $("receiptModal").classList.add("open");
+    } else if (/^ref:[a-f0-9]{64}$/.test(photo)) {
+      try {
+        const r = await fetch("/api/photo/" + photo.slice(4), { credentials: "same-origin" });
+        if (!r.ok) throw new Error("x");
+        const blob = await r.blob();
+        if (receiptObjUrl) URL.revokeObjectURL(receiptObjUrl);
+        receiptObjUrl = URL.createObjectURL(blob);
+        $("receiptModalImg").src = receiptObjUrl;
+        $("receiptModal").classList.add("open");
+      } catch (e) {
+        alert("Could not load the receipt photo. Check your internet connection.");
+      }
+    }
+  }
+
+  // ---------- push / pull ----------
+  window.__chDirty = function() {
+    const m = getMeta();
+    m.dirty = true;
+    setMeta(m);
+    syncState.version++;
+    if (syncState.enabled) { setStatus("busy"); schedulePush(1500); } else { renderCloudInfo(); }
+  };
+
+  function schedulePush(ms) {
+    clearTimeout(syncState.timer);
+    syncState.timer = setTimeout(pushNow, ms);
+  }
+
+  async function pushNow() {
+    if (!syncState.enabled) return;
+    if (syncState.busy) { syncState.again = true; return; }
+    clearTimeout(syncState.timer);
+    syncState.busy = true;
+    setStatus("busy");
+    try {
+      await externalizePhotos();
+      const v = syncState.version;
+      const snap = buildSnapshot();
+      const meta = getMeta();
+      const res = await cloudFetch("/api/data", {
+        method: "PUT",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ baseRev: meta.rev, data: snap, force: syncState.forceNext })
+      });
+      if (res.ok) {
+        const j = await res.json();
+        const changedMeanwhile = syncState.version !== v;
+        syncState.forceNext = false;
+        syncState.rev = j.rev;
+        syncState.lastSync = new Date().toISOString();
+        setMeta({ rev: j.rev, dirty: changedMeanwhile });
+        setStatus(changedMeanwhile ? "busy" : "ok", "");
+        if (changedMeanwhile) syncState.again = true;
+      } else if (res.status === 409) {
+        const j = await res.json().catch(function() { return {}; });
+        if (j.error === "refused_empty") {
+          setStatus("err", "The cloud refused to replace existing data with an empty dataset. Nothing was overwritten.");
+        } else {
+          const r2 = await cloudFetch("/api/data");
+          const cloud = await r2.json();
+          syncState.enabled = false;
+          askConflict(cloud);
+        }
+      } else {
+        setStatus("err", "Server error " + res.status);
+        schedulePush(20000);
+      }
+    } catch (e) {
+      if (!(e && e.message === "auth")) {
+        setStatus(navigator.onLine ? "err" : "off", navigator.onLine ? String((e && e.message) || e) : "");
+        schedulePush(20000);
+      }
+    } finally {
+      syncState.busy = false;
+      if (syncState.again) { syncState.again = false; schedulePush(500); }
+    }
+  }
+
+  async function pullCheck() {
+    if (!syncState.enabled || syncState.busy) return;
+    if (getMeta().dirty) { pushNow(); return; }
+    try {
+      const res = await cloudFetch("/api/data");
+      if (!res.ok) return;
+      const cloud = await res.json();
+      const m = getMeta();
+      if (cloud.data && cloud.rev > m.rev && !m.dirty) {
+        applySnapshot(cloud.data);
+        setMeta({ rev: cloud.rev, dirty: false });
+        location.reload();
+      } else {
+        syncState.lastSync = new Date().toISOString();
+        setStatus("ok", "");
+      }
+    } catch (e) {
+      if (!(e && e.message === "auth")) setStatus(navigator.onLine ? "err" : "off");
+    }
+  }
+
+  window.syncNow = function() {
+    if (!syncState.enabled) { cloudBoot(); return; }
+    if (getMeta().dirty) pushNow(); else pullCheck();
+  };
+
+  function askConflict(cloud) {
+    const when = cloud.updatedAt ? new Date(cloud.updatedAt).toLocaleString() : "unknown time";
+    $("conflictInfo").textContent = "The cloud copy (revision " + cloud.rev + ", saved " + when + ") is different from the copy on this device, which has changes that were not uploaded yet. Choose which one to keep.";
+    $("cloudConflictModal").classList.add("open");
+    $("conflictUseCloud").onclick = function() {
+      applySnapshot(cloud.data || {});
+      setMeta({ rev: cloud.rev, dirty: false });
+      $("cloudConflictModal").classList.remove("open");
+      syncState.enabled = true;
+      if (appStarted) location.reload(); else { startApp(); setStatus("ok", ""); }
+    };
+    $("conflictKeepLocal").onclick = function() {
+      $("cloudConflictModal").classList.remove("open");
+      syncState.forceNext = true;
+      syncState.enabled = true;
+      startApp();
+      pushNow();
+    };
+    $("conflictDownload").onclick = function() {
+      downloadJson(buildSnapshot(), "CompleteHire_this-device_" + today() + ".json");
+    };
+  }
+
+  async function reconcile(cloud) {
+    const meta = getMeta();
+    const hasLocal = localHasData();
+    syncState.rev = cloud.rev;
+
+    if (!cloud.data || cloud.rev === 0) {            // cloud is empty
+      syncState.enabled = true;
+      startApp();
+      if (hasLocal) { setMeta({ rev: 0, dirty: true }); await pushNow(); }
+      else { $("cloudWelcomeModal").classList.add("open"); setStatus("ok", ""); }
+      return;
+    }
+    if (!hasLocal) {                                 // new device: just download
+      applySnapshot(cloud.data);
+      setMeta({ rev: cloud.rev, dirty: false });
+      syncState.enabled = true;
+      syncState.lastSync = new Date().toISOString();
+      startApp();
+      setStatus("ok", "");
+      return;
+    }
+    if (meta.rev === cloud.rev) {                    // same revision
+      syncState.enabled = true;
+      startApp();
+      if (meta.dirty) await pushNow(); else { syncState.lastSync = new Date().toISOString(); setStatus("ok", ""); }
+      return;
+    }
+    if (!meta.dirty && meta.rev < cloud.rev) {       // cloud is newer, nothing unsaved here
+      applySnapshot(cloud.data);
+      setMeta({ rev: cloud.rev, dirty: false });
+      syncState.enabled = true;
+      syncState.lastSync = new Date().toISOString();
+      startApp();
+      setStatus("ok", "");
+      return;
+    }
+    askConflict(cloud);                              // both sides changed
+  }
+
+  async function cloudBoot() {
+    if (syncState.booting) return;
+    syncState.booting = true;
+    try {
+      setStatus("connecting");
+      let res;
+      try {
+        res = await fetch("/api/data", { credentials: "same-origin", cache: "no-store" });
+      } catch (e) {                                  // offline: work from the cached copy
+        setStatus("off");
+        startApp();
+        return;
+      }
+      if (res.status === 401) { setStatus("auth"); showLogin(); return; }
+      if (!res.ok) { setStatus("err", "Server error " + res.status); startApp(); return; }
+      await reconcile(await res.json());
+    } finally {
+      syncState.booting = false;
+    }
+  }
+
+  // ---------- cloud backups (settings tab) ----------
+  window.loadCloudBackups = async function() {
+    const box = $("cloudBackups");
+    box.innerHTML = "<div style='font-size:12px;color:var(--muted)'>Loading…</div>";
+    try {
+      const res = await cloudFetch("/api/backups");
+      const j = await res.json();
+      const items = (j.items || []).filter(function(i) { return /\.json$/.test(i.name); });
+      if (!items.length) { box.innerHTML = "<div style='font-size:12px;color:var(--muted)'>No backups yet (a dated backup is created automatically on the first save of each day).</div>"; return; }
+      box.innerHTML = items.slice(0, 30).map(function(i, idx) {
+        const file = i.name.replace(/^backups\//, "");
+        return "<div style='display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--border);font-size:12px;'>" +
+          "<span>" + escHtml(file) + "</span>" +
+          "<span><button class='btn sm dark' type='button' data-bk='" + escHtml(file) + "' onclick='restoreCloudBackup(this.dataset.bk)'>Restore</button></span></div>";
+      }).join("");
+    } catch (e) {
+      if (!(e && e.message === "auth")) box.innerHTML = "<div style='font-size:12px;color:var(--danger)'>Could not load backups.</div>";
+    }
+  };
+
+  window.restoreCloudBackup = async function(file) {
+    if (!/^[A-Za-z0-9._-]+\.json$/.test(file)) return;
+    if (!confirm("Replace ALL current data with " + file + "? The current data is saved as a safety backup first.")) return;
+    try {
+      const res = await cloudFetch("/api/backups/" + encodeURIComponent(file));
+      if (!res.ok) throw new Error("x");
+      const j = await res.json();
+      if (!j.data) throw new Error("x");
+      applySnapshot(j.data);
+      setMeta({ rev: getMeta().rev, dirty: true });
+      syncState.version++;
+      syncState.forceNext = true;
+      await pushNow();
+      location.reload();
+    } catch (e) {
+      if (!(e && e.message === "auth")) alert("Could not restore that backup.");
+    }
+  };
+
+  window.cloudSignOut = async function() {
+    const m = getMeta();
+    if (m.dirty && !confirm("Some changes are not uploaded yet and would be erased from this device. Continue?")) return;
+    if (!confirm("Sign out and remove the local copy of the data from this device? Your data stays safe in the cloud.")) return;
+    try { await fetch("/api/logout", { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: "{}" }); } catch (e) {}
+    Object.keys(localStorage).filter(function(k) { return k.indexOf("ch_") === 0; }).forEach(function(k) { localStorage.removeItem(k); });
+    location.reload();
+  };
+
+  // ---------- app start ----------
+  function startApp() {
+    if (appStarted) return;
+    appStarted = true;
+    const cover = $("bootCover");
+    if (cover) cover.remove();
+    $("from").value = today();
+    $("to").value = today();
+    $("purDate").value = today();
+    $("expDate").value = today();
+    $("kmDate").value = today();
+    $("loanDate").value = today();
+    $("accrueToDate").value = today();
+    applySettingsUI();
+    refreshDatalists();
+    addItem();
+    renderDashboard();
+    checkInitialLock();
+    renderCloudInfo();
+  }
+
+  $("cloudLoginBtn").addEventListener("click", doLogin);
+  $("cloudKeyInput").addEventListener("keydown", function(e) { if (e.key === "Enter") doLogin(); });
+  document.addEventListener("visibilitychange", function() { if (document.visibilityState === "visible") pullCheck(); });
+  window.addEventListener("online", function() {
+    if (syncState.enabled) { if (getMeta().dirty) pushNow(); else pullCheck(); }
+    else if (!syncState.booting) cloudBoot();
+  });
+  window.addEventListener("offline", function() { setStatus("off"); });
+
+  cloudBoot();
+})();
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  window.addEventListener("load", function() { navigator.serviceWorker.register("/sw.js").catch(function() {}); });
+}
+</script>
+</body>
+</html>
