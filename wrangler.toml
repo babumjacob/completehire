@@ -1,0 +1,11 @@
+name = "completehire"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[kv_namespaces]]
+binding = "DATA"
+id = "3296d039a66c4915954e70b2b86648b9"
