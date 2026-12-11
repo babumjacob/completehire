@@ -141,9 +141,106 @@
     border-radius: 13px;
     padding: 12px 13px;
   }
-  .stat-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.4px; }
+  .stat-box.clickable {
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.12s, border-color 0.15s, box-shadow 0.15s;
+  }
+  .stat-box.clickable:hover, .stat-box.clickable:focus-visible {
+    border-color: var(--lime);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(163, 230, 53, 0.14);
+    outline: none;
+  }
+  .stat-box.clickable:active { transform: translateY(0); }
+  .stat-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.4px; display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+  .stat-go { color: var(--lime); opacity: 0.7; font-size: 11px; font-weight: 800; }
+  .stat-box.clickable:hover .stat-go { opacity: 1; }
   .stat-val { font-size: 19px; font-weight: 900; margin-top: 3px; letter-spacing: -0.3px; }
   .stat-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+  .bill-kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-bottom: 12px; }
+  @media (max-width: 760px) { .bill-kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 420px) { .bill-kpi-grid { grid-template-columns: 1fr; } }
+  .bill-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #121216;
+    -webkit-overflow-scrolling: touch;
+  }
+  .bill-table {
+    width: max-content;
+    min-width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .bill-table th, .bill-table td {
+    padding: 7px 8px;
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid rgba(255,255,255,0.05);
+    white-space: nowrap;
+    text-align: right;
+  }
+  .bill-table th {
+    background: #1b1b22;
+    color: var(--muted);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    font-weight: 800;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+  .bill-table th:first-child, .bill-table td:first-child {
+    text-align: left;
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    background: #15151b;
+    border-right: 1px solid var(--border);
+    min-width: 148px;
+  }
+  .bill-table th:first-child { z-index: 4; background: #1b1b22; }
+  .bill-table td:nth-child(2), .bill-table th:nth-child(2) { text-align: center; }
+  .bill-sec-row td {
+    background: rgba(163, 230, 53, 0.10) !important;
+    color: var(--lime);
+    font-weight: 800;
+    font-size: 11.5px;
+    text-align: left !important;
+    padding: 8px 10px;
+  }
+  .bill-sub-row td {
+    background: #1d1d26 !important;
+    font-weight: 800;
+    color: var(--text);
+    border-top: 1px solid rgba(163, 230, 53, 0.28);
+    border-bottom: 1px solid rgba(163, 230, 53, 0.28);
+  }
+  .bill-grand-row td {
+    background: #22261a !important;
+    color: var(--lime);
+    font-weight: 900;
+    font-size: 12.5px;
+    border-top: 2px solid var(--lime);
+  }
+  .bill-inp {
+    width: 74px;
+    background: #0d0d11;
+    color: var(--text);
+    border: 1px solid #2b2b36;
+    border-radius: 6px;
+    padding: 4px 6px;
+    font-size: 12px;
+    text-align: right;
+    font-family: inherit;
+  }
+  .bill-inp.pct { width: 58px; color: #93c5fd; }
+  .bill-inp:focus { outline: none; border-color: var(--lime); background: #14141b; }
+  .bill-calc { color: #cbd5e1; font-variant-numeric: tabular-nums; }
+  .bill-tot-col { font-weight: 800; color: var(--lime); font-variant-numeric: tabular-nums; }
 
   .btn {
     background: var(--lime);
@@ -274,14 +371,15 @@
     background: none;
     border: none;
     color: var(--muted);
-    font-size: 9.5px;
+    font-size: 9px;
     font-weight: 700;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 3px;
     cursor: pointer;
-    padding: 5px 3px;
+    padding: 5px 2px;
+    min-width: 0;
     border-radius: 10px;
     flex: 1;
     transition: all 0.15s;
@@ -507,33 +605,33 @@
         </select>
       </div>
       <div class="grid-3">
-        <div class="stat-box">
-          <div class="stat-lbl">Paid Hire Revenue</div>
+        <div class="stat-box clickable" role="button" tabindex="0" onclick="openDashStat('rev')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDashStat('rev');}">
+          <div class="stat-lbl"><span>Paid Hire Revenue</span><span class="stat-go">↗</span></div>
           <div class="stat-val" style="color:var(--success)" id="stRev">$0.00</div>
           <div class="stat-sub" id="stRevSub">0 paid invoice(s)</div>
         </div>
-        <div class="stat-box">
-          <div class="stat-lbl">Unpaid Receivables</div>
+        <div class="stat-box clickable" role="button" tabindex="0" onclick="openDashStat('unpaid')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDashStat('unpaid');}">
+          <div class="stat-lbl"><span>Unpaid Receivables</span><span class="stat-go">↗</span></div>
           <div class="stat-val" style="color:var(--warn)" id="stUnpaid">$0.00</div>
           <div class="stat-sub" id="stUnpaidSub">0 unpaid invoice(s)</div>
         </div>
-        <div class="stat-box">
-          <div class="stat-lbl">Purchases &amp; Stock</div>
+        <div class="stat-box clickable" role="button" tabindex="0" onclick="openDashStat('pur')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDashStat('pur');}">
+          <div class="stat-lbl"><span>Purchases &amp; Stock</span><span class="stat-go">↗</span></div>
           <div class="stat-val" style="color:var(--info)" id="stPur">$0.00</div>
           <div class="stat-sub" id="stPurSub">0 purchase order(s)</div>
         </div>
-        <div class="stat-box">
-          <div class="stat-lbl">Operating Expenses</div>
+        <div class="stat-box clickable" role="button" tabindex="0" onclick="openDashStat('exp')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDashStat('exp');}">
+          <div class="stat-lbl"><span>Operating Expenses</span><span class="stat-go">↗</span></div>
           <div class="stat-val" style="color:var(--danger)" id="stExp">$0.00</div>
           <div class="stat-sub" id="stExpSub">Incl. IRD vehicle km + Interest</div>
         </div>
-        <div class="stat-box">
-          <div class="stat-lbl">Net Profit (Before Tax)</div>
+        <div class="stat-box clickable" role="button" tabindex="0" onclick="openDashStat('profit')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDashStat('profit');}">
+          <div class="stat-lbl"><span>Net Profit (Before Tax)</span><span class="stat-go">↗</span></div>
           <div class="stat-val" style="color:var(--lime)" id="stProfit">$0.00</div>
           <div class="stat-sub" id="stMargin">Net Margin: 0%</div>
         </div>
-        <div class="stat-box">
-          <div class="stat-lbl">Director Loan Balance</div>
+        <div class="stat-box clickable" role="button" tabindex="0" onclick="openDashStat('loan')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDashStat('loan');}">
+          <div class="stat-lbl"><span>Director Loan Balance</span><span class="stat-go">↗</span></div>
           <div class="stat-val" style="color:var(--text)" id="stLoanBal">$0.00</div>
           <div class="stat-sub" id="stLoanSub">0 loan(s)</div>
         </div>
@@ -559,6 +657,7 @@
         <button class="btn" type="button" onclick="switchTab('inv')">+ New Invoice / Quote</button>
         <button class="btn dark" type="button" onclick="switchTab('pur')">🛒 Record Purchase / Stock</button>
         <button class="btn dark" type="button" onclick="switchTab('exp')">💸 Record Expense / KM</button>
+        <button class="btn dark" type="button" onclick="switchTab('bills')">🏠 Monthly Bill Tracker</button>
         <button class="btn dark" type="button" onclick="switchTab('fin')">💰 Director Loan / Finance</button>
         <button class="btn dark" type="button" onclick="switchTab('rep')">📑 Full Reports (P&amp;L)</button>
         <button class="btn dark" type="button" onclick="exportCSV('purchases')">📥 Export Purchases CSV</button>
@@ -830,8 +929,8 @@
 
   <!-- TAB 4: EXPENSES & IRD LOGBOOK -->
   <div id="tab-exp" class="tab no-print">
-    <div class="card">
-      <div class="card-title"><span>💸 Record Business Expense (IRD Ready)</span></div>
+    <div class="card" id="expFormCard">
+      <div class="card-title"><span id="expFormTitle">💸 Record Business Expense (IRD Ready)</span></div>
       <div class="row">
         <div>
           <span class="label">Date</span>
@@ -876,9 +975,18 @@
         <div>
           <span class="label">Receipt Photo (Compressed)</span>
           <input id="expPhoto" type="file" accept="image/*" class="input" style="padding:7px;font-size:12px;">
+          <div id="expPhotoKeepInfo" style="display:none;font-size:11px;color:var(--lime);margin-top:5px;">
+            <span>Existing receipt photo attached (leave empty to keep).</span>
+            <label style="display:inline-flex;align-items:center;gap:4px;margin-left:8px;color:var(--danger);cursor:pointer;">
+              <input id="expRemovePhoto" type="checkbox"> Remove photo
+            </label>
+          </div>
         </div>
       </div>
-      <button class="btn" type="button" onclick="addExpense()">+ Save Expense</button>
+      <div class="row">
+        <div><button id="expSaveBtn" class="btn" type="button" onclick="addExpense()">+ Save Expense</button></div>
+        <div id="expCancelWrap" style="display:none;"><button class="btn dark" type="button" onclick="cancelEditExpense()">✕ Cancel Edit</button></div>
+      </div>
     </div>
 
     <div class="card">
@@ -1074,7 +1182,79 @@
     </div>
   </div>
 
-  <!-- TAB 8: SETTINGS & BACKUP -->
+  <!-- TAB 8: MONTHLY BILL TRACKER (Exact Google Sheet Format) -->
+  <div id="tab-bills" class="tab no-print">
+    <div class="card">
+      <div class="card-title" style="flex-wrap:wrap;gap:8px;">
+        <span>🏠 Complete Hire LTC Limited — Monthly Bill &amp; Home Office Tracker</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn sm" type="button" onclick="addNextBillMonth()">+ Add Month</button>
+          <button class="btn sm dark" type="button" onclick="exportMonthlyBillsCSV()">📥 Export CSV</button>
+          <button class="btn sm dark" type="button" onclick="resetMonthlyBillsDefaults()">↺ Reset Sheet Defaults</button>
+        </div>
+      </div>
+      <p style="font-size:11.5px;color:var(--muted);margin-bottom:12px;">
+        Organized Strictly by Calendar Month • NZ IRD Home Office Floor-Area &amp; Utility Apportionment Rules • 1 Edward Street, Pahiatua
+      </p>
+
+      <div class="bill-kpi-grid">
+        <div class="stat-box">
+          <div class="stat-lbl">Total Home Office Claimed</div>
+          <div class="stat-val" style="color:var(--lime)" id="billKpiTotal">$0.00</div>
+          <div class="stat-sub">FY2026-27 &amp; FY2027-28 Combined</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-lbl">FY2026-27 Claim (4 Months)</div>
+          <div class="stat-val" style="color:var(--info)" id="billKpiFy1">$0.00</div>
+          <div class="stat-sub">Dec 2026 – Mar 2027</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-lbl">FY2027-28 Claim (12 Months)</div>
+          <div class="stat-val" style="color:var(--success)" id="billKpiFy2">$0.00</div>
+          <div class="stat-sub">Apr 2027 – Mar 2028</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-lbl">Average Monthly Claim</div>
+          <div class="stat-val" style="color:var(--text)" id="billKpiAvg">$0.00</div>
+          <div class="stat-sub" id="billKpiActiveSub">0 active month(s)</div>
+        </div>
+      </div>
+
+      <div class="bill-table-wrap">
+        <table class="bill-table" id="monthlyBillTable">
+          <thead>
+            <tr>
+              <th>Calendar Month</th>
+              <th>Tax Year</th>
+              <th>Mortgage Gross</th>
+              <th>Claim %</th>
+              <th>Mortgage Claim</th>
+              <th>Tararua rates</th>
+              <th>Claim %</th>
+              <th>Tararua rates Claim</th>
+              <th>Horizon rates</th>
+              <th>Claim %</th>
+              <th>Horizon Claim</th>
+              <th>Power Gross</th>
+              <th>Claim %</th>
+              <th>Power Claim</th>
+              <th>Broadband Gross</th>
+              <th>Claim %</th>
+              <th>Broadband Claim</th>
+              <th>Other Bills Gross</th>
+              <th>Claim %</th>
+              <th>Other Claim</th>
+              <th>Total Gross Bills</th>
+              <th>Total Business Claim</th>
+            </tr>
+          </thead>
+          <tbody id="monthlyBillBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 9: SETTINGS & BACKUP -->
   <div id="tab-set" class="tab no-print">
     <div class="card">
       <div class="card-title"><span>🏢 Business &amp; Tax Settings</span></div>
@@ -1125,6 +1305,58 @@
     </div>
 
     <div class="card">
+      <div class="card-title"><span>🏠 Home Office / Garage Claim (Fixed Monthly Costs)</span></div>
+      <p style="font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.5;">
+        Power, Wi-Fi, Insurance, Tararua District Council Rates, Horizon Regional Council Rates and Mortgage Interest are claimed at a fixed <strong>19.81%</strong> business use.
+        December 2026 is prorated from business start date (5 Dec). Other months use full month × 19.81%.
+      </p>
+      <div class="row">
+        <div>
+          <span class="label">Business Start Date</span>
+          <input id="setBizStart" type="date" class="input" value="2026-12-05">
+        </div>
+        <div>
+          <span class="label">Home Claim %</span>
+          <input id="setHomeClaimPct" type="number" step="0.01" min="0" max="100" class="input" value="19.81">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <span class="label">Power (Monthly $)</span>
+          <input id="setMonthlyPower" type="number" step="0.01" min="0" class="input" placeholder="e.g. 310">
+        </div>
+        <div>
+          <span class="label">Wi-Fi / Internet (Monthly $)</span>
+          <input id="setMonthlyWifi" type="number" step="0.01" min="0" class="input" placeholder="e.g. 80">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <span class="label">Insurance (Monthly $)</span>
+          <input id="setMonthlyInsurance" type="number" step="0.01" min="0" class="input" placeholder="e.g. 120">
+        </div>
+        <div>
+          <span class="label">Tararua District Council Rates (Monthly $)</span>
+          <input id="setMonthlyCouncil" type="number" step="0.01" min="0" class="input" placeholder="e.g. 180">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <span class="label">Horizon Regional Council Rates (Monthly $)</span>
+          <input id="setMonthlyHorizon" type="number" step="0.01" min="0" class="input" placeholder="e.g. 45">
+        </div>
+        <div>
+          <span class="label">Mortgage Interest (Monthly $)</span>
+          <input id="setMonthlyMortgageInt" type="number" step="0.01" min="0" class="input" placeholder="e.g. 2200">
+        </div>
+      </div>
+      <button class="btn" type="button" onclick="saveSettings()">💾 Save Home Claim Settings</button>
+      <p style="font-size:11px;color:var(--muted);margin-top:8px;">
+        These amounts are automatically included in Profit &amp; Loss reports (prorated correctly). You can still record one-off expenses separately.
+      </p>
+    </div>
+
+    <div class="card">
       <div class="card-title"><span>☁️ Cloud Storage</span></div>
       <div id="cloudInfo" style="font-size:12px;color:var(--muted);line-height:1.6;">Not connected</div>
       <div class="grid-2">
@@ -1158,6 +1390,7 @@
     <button class="nav-btn" data-tab="inv" type="button" onclick="switchTab('inv')"><span class="ico">🧾</span>Invoices</button>
     <button class="nav-btn" data-tab="pur" type="button" onclick="switchTab('pur')"><span class="ico">🛒</span>Purchases</button>
     <button class="nav-btn" data-tab="exp" type="button" onclick="switchTab('exp')"><span class="ico">💸</span>Expenses</button>
+    <button class="nav-btn" data-tab="bills" type="button" onclick="switchTab('bills')"><span class="ico">🏠</span>Bills</button>
     <button class="nav-btn" data-tab="invt" type="button" onclick="switchTab('invt')"><span class="ico">🚜</span>Fleet</button>
     <button class="nav-btn" data-tab="fin" type="button" onclick="switchTab('fin')"><span class="ico">💰</span>Finance</button>
     <button class="nav-btn" data-tab="rep" type="button" onclick="switchTab('rep')"><span class="ico">📑</span>Reports</button>
@@ -1174,6 +1407,26 @@
   let DAYS = 1;
   let RATE_TYPE = "Full Day";
   let EDIT_INDEX = -1;
+  let EDIT_EXP_INDEX = -1;
+
+  const DEFAULT_MONTHLY_BILLS = [
+    { ym: "2026-12", fy: "FY2026-27", mortgageGross: 546.57, mortgagePct: 19.81, tararuaGross: 359, tararuaPct: 19.81, horizonGross: 44.31, horizonPct: 19.81, powerGross: null, powerPct: 19.81, broadbandGross: 80, broadbandPct: 30.0, otherGross: 0, otherPct: 0 },
+    { ym: "2027-01", fy: "FY2026-27", mortgageGross: null, mortgagePct: null, tararuaGross: 359, tararuaPct: 19.81, horizonGross: 44.31, horizonPct: 19.81, powerGross: null, powerPct: 19.81, broadbandGross: 80, broadbandPct: 30.0, otherGross: 0, otherPct: 0 },
+    { ym: "2027-02", fy: "FY2026-27", mortgageGross: null, mortgagePct: null, tararuaGross: 359, tararuaPct: 19.81, horizonGross: 44.31, horizonPct: 19.81, powerGross: null, powerPct: 19.81, broadbandGross: 80, broadbandPct: 30.0, otherGross: 0, otherPct: 0 },
+    { ym: "2027-03", fy: "FY2026-27", mortgageGross: null, mortgagePct: null, tararuaGross: 359, tararuaPct: 19.81, horizonGross: 44.31, horizonPct: 19.81, powerGross: null, powerPct: 19.81, broadbandGross: 80, broadbandPct: 30.0, otherGross: 0, otherPct: 0 },
+    { ym: "2027-04", fy: "FY2027-28", mortgageGross: 1850, mortgagePct: 15.0, tararuaGross: 430, tararuaPct: 15.0, horizonGross: null, horizonPct: 15.0, powerGross: 270, powerPct: 20.0, broadbandGross: 110, broadbandPct: 30.0, otherGross: 0, otherPct: 0 },
+    { ym: "2027-05", fy: "FY2027-28", mortgageGross: 1850, mortgagePct: 15.0, tararuaGross: 430, tararuaPct: 15.0, horizonGross: null, horizonPct: 15.0, powerGross: 285, powerPct: 20.0, broadbandGross: 110, broadbandPct: 30.0, otherGross: 0, otherPct: 0 },
+    { ym: "2027-06", fy: "FY2027-28", mortgageGross: null, mortgagePct: 15.0, tararuaGross: null, tararuaPct: 15.0, horizonGross: null, horizonPct: 15.0, powerGross: null, powerPct: 20.0, broadbandGross: null, broadbandPct: 30.0, otherGross: null, otherPct: 0 },
+    { ym: "2027-07", fy: "FY2027-28", mortgageGross: null, mortgagePct: 15.0, tararuaGross: null, tararuaPct: 15.0, horizonGross: null, horizonPct: 15.0, powerGross: null, powerPct: 20.0, broadbandGross: null, broadbandPct: 30.0, otherGross: null, otherPct: 0 },
+    { ym: "2027-08", fy: "FY2027-28", mortgageGross: null, mortgagePct: 15.0, tararuaGross: null, tararuaPct: 15.0, horizonGross: null, horizonPct: 15.0, powerGross: null, powerPct: 20.0, broadbandGross: null, broadbandPct: 30.0, otherGross: null, otherPct: 0 },
+    { ym: "2027-09", fy: "FY2027-28", mortgageGross: null, mortgagePct: 15.0, tararuaGross: null, tararuaPct: 15.0, horizonGross: null, horizonPct: 15.0, powerGross: null, powerPct: 20.0, broadbandGross: null, broadbandPct: 30.0, otherGross: null, otherPct: 0 },
+    { ym: "2027-10", fy: "FY2027-28", mortgageGross: null, mortgagePct: 15.0, tararuaGross: null, tararuaPct: 15.0, horizonGross: null, horizonPct: 15.0, powerGross: null, powerPct: 20.0, broadbandGross: null, broadbandPct: 30.0, otherGross: null, otherPct: 0 },
+    { ym: "2027-11", fy: "FY2027-28", mortgageGross: null, mortgagePct: 15.0, tararuaGross: null, tararuaPct: 15.0, horizonGross: null, horizonPct: 15.0, powerGross: null, powerPct: 20.0, broadbandGross: null, broadbandPct: 30.0, otherGross: null, otherPct: 0 },
+    { ym: "2027-12", fy: "FY2027-28", mortgageGross: null, mortgagePct: 15.0, tararuaGross: null, tararuaPct: 15.0, horizonGross: null, horizonPct: 15.0, powerGross: null, powerPct: 20.0, broadbandGross: null, broadbandPct: 30.0, otherGross: null, otherPct: 0 },
+    { ym: "2028-01", fy: "FY2027-28", mortgageGross: null, mortgagePct: 15.0, tararuaGross: null, tararuaPct: 15.0, horizonGross: null, horizonPct: 15.0, powerGross: null, powerPct: 20.0, broadbandGross: null, broadbandPct: 30.0, otherGross: null, otherPct: 0 },
+    { ym: "2028-02", fy: "FY2027-28", mortgageGross: null, mortgagePct: 15.0, tararuaGross: null, tararuaPct: 15.0, horizonGross: null, horizonPct: 15.0, powerGross: null, powerPct: 20.0, broadbandGross: null, broadbandPct: 30.0, otherGross: null, otherPct: 0 },
+    { ym: "2028-03", fy: "FY2027-28", mortgageGross: null, mortgagePct: 15.0, tararuaGross: null, tararuaPct: 15.0, horizonGross: null, horizonPct: 15.0, powerGross: null, powerPct: 20.0, broadbandGross: null, broadbandPct: 30.0, otherGross: null, otherPct: 0 }
+  ];
 
   const DEFAULT_EQUIPMENT = [
     { name: "Lawn mower", cost: 650, rate: 45, bond: 50, status: "Available", serial: "" },
@@ -1197,10 +1450,19 @@
     bank: "",
     gstMode: "none",
     appPinHash: "",
-    terms: "Equipment must be returned clean & fuelled. Late returns charged at daily rate. Hirer responsible for damage or loss."
+    terms: "Equipment must be returned clean & fuelled. Late returns charged at daily rate. Hirer responsible for damage or loss.",
+    // Home office / garage claim settings (permanent 19.81% for these bills)
+    bizStartDate: "2026-12-05",
+    homeClaimPct: 19.81,
+    monthlyPower: 0,
+    monthlyWifi: 0,
+    monthlyInsurance: 0,
+    monthlyCouncil: 0,      // Tararua District Council Rates
+    monthlyHorizon: 0,      // Horizon Regional Council Rates
+    monthlyMortgageInt: 0   // Mortgage Interest
   };
 
-  const SYNC_KEYS_LIST = ["ch_settings","ch_invoices","ch_purchases","ch_expenses","ch_kmlogs","ch_fleet","ch_loans"];
+  const SYNC_KEYS_LIST = ["ch_settings","ch_invoices","ch_purchases","ch_expenses","ch_kmlogs","ch_fleet","ch_loans","ch_monthly_bills"];
 
   function $(id) { return document.getElementById(id); }
 
@@ -1356,7 +1618,7 @@
   }
 
   window.switchTab = function(tabKey) {
-    const validTabs = ["dash", "inv", "pur", "exp", "invt", "fin", "rep", "set"];
+    const validTabs = ["dash", "inv", "pur", "exp", "bills", "invt", "fin", "rep", "set"];
     if (!validTabs.includes(tabKey)) tabKey = "dash";
     document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
     document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
@@ -1367,10 +1629,40 @@
     if (tabKey === "inv") { renderSaved(); refreshDatalists(); calc(); }
     if (tabKey === "pur") { renderPurchases(); refreshDatalists(); }
     if (tabKey === "exp") { renderExpenses(); renderKmLogs(); }
+    if (tabKey === "bills") { renderMonthlyBills(); }
     if (tabKey === "invt") renderFleet();
     if (tabKey === "fin") { renderLoans(); $("loanDate").value = today(); $("accrueToDate").value = today(); }
     if (tabKey === "rep") { $("repTo").value = today(); }
     window.scrollTo(0, 0);
+  };
+
+  window.openDashStat = function(kind) {
+    const period = $("dashPeriod") ? $("dashPeriod").value : "all";
+    if (kind === "rev") {
+      switchTab("inv");
+      if ($("filterStatus")) { $("filterStatus").value = "Paid"; renderSaved(); }
+      setTimeout(() => { const el = $("savedList"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 50);
+    } else if (kind === "unpaid") {
+      switchTab("inv");
+      if ($("filterStatus")) { $("filterStatus").value = "Unpaid"; renderSaved(); }
+      setTimeout(() => { const el = $("savedList"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 50);
+    } else if (kind === "pur") {
+      switchTab("pur");
+      setTimeout(() => { const el = $("purList"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 50);
+    } else if (kind === "exp") {
+      switchTab("exp");
+      setTimeout(() => { const el = $("expList"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 50);
+    } else if (kind === "profit") {
+      switchTab("rep");
+      if ($("repPeriod") && ["all", "month", "taxyear"].includes(period)) {
+        $("repPeriod").value = period;
+        if (typeof toggleCustomDates === "function") toggleCustomDates();
+      }
+      if (typeof generateReports === "function") generateReports();
+      setTimeout(() => { const el = $("reportOutput"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 50);
+    } else if (kind === "loan") {
+      switchTab("fin");
+    }
   };
 
   function applySettingsUI() {
@@ -1386,6 +1678,15 @@
     $("setTerms").value = s.terms;
     $("setAppPin").value = "";
     $("setAppPin").placeholder = s.appPinHash ? "PIN Active (new PIN or '0000' to clear)" : "Optional 4-6 digit PIN";
+    // Home claim settings
+    if ($("setBizStart")) $("setBizStart").value = s.bizStartDate || "2026-12-05";
+    if ($("setHomeClaimPct")) $("setHomeClaimPct").value = s.homeClaimPct != null ? s.homeClaimPct : 19.81;
+    if ($("setMonthlyPower")) $("setMonthlyPower").value = s.monthlyPower || "";
+    if ($("setMonthlyWifi")) $("setMonthlyWifi").value = s.monthlyWifi || "";
+    if ($("setMonthlyInsurance")) $("setMonthlyInsurance").value = s.monthlyInsurance || "";
+    if ($("setMonthlyCouncil")) $("setMonthlyCouncil").value = s.monthlyCouncil || "";
+    if ($("setMonthlyHorizon")) $("setMonthlyHorizon").value = s.monthlyHorizon || "";
+    if ($("setMonthlyMortgageInt")) $("setMonthlyMortgageInt").value = s.monthlyMortgageInt || "";
     $("topBizSub").textContent = s.legal + " • " + s.addr;
     $("gstBadge").textContent = s.gstMode === "none" ? "NO GST" : "GST 15%";
     $("gstRow").style.display = s.gstMode === "none" ? "none" : "flex";
@@ -1417,7 +1718,16 @@
       bank: $("setBank").value.trim(),
       gstMode: $("setGstMode").value,
       appPinHash: newPinHash,
-      terms: $("setTerms").value.trim()
+      terms: $("setTerms").value.trim(),
+      // Home claim
+      bizStartDate: ($("setBizStart") && $("setBizStart").value) || "2026-12-05",
+      homeClaimPct: parseFloat($("setHomeClaimPct") && $("setHomeClaimPct").value) || 19.81,
+      monthlyPower: parseFloat($("setMonthlyPower") && $("setMonthlyPower").value) || 0,
+      monthlyWifi: parseFloat($("setMonthlyWifi") && $("setMonthlyWifi").value) || 0,
+      monthlyInsurance: parseFloat($("setMonthlyInsurance") && $("setMonthlyInsurance").value) || 0,
+      monthlyCouncil: parseFloat($("setMonthlyCouncil") && $("setMonthlyCouncil").value) || 0,
+      monthlyHorizon: parseFloat($("setMonthlyHorizon") && $("setMonthlyHorizon").value) || 0,
+      monthlyMortgageInt: parseFloat($("setMonthlyMortgageInt") && $("setMonthlyMortgageInt").value) || 0
     };
     if (saveStore("ch_settings", s)) {
       applySettingsUI();
@@ -2141,21 +2451,28 @@
     const fileInput = $("expPhoto");
     const saveRecord = (photoData) => {
       const exps = loadStore("ch_expenses", []);
-      exps.unshift({
+      const isEdit = EDIT_EXP_INDEX >= 0 && EDIT_EXP_INDEX < exps.length;
+      const prev = isEdit ? exps[EDIT_EXP_INDEX] : null;
+      const removeOld = $("expRemovePhoto") && $("expRemovePhoto").checked;
+      const finalPhoto = photoData ? photoData : (isEdit && !removeOld ? (prev.photo || "") : "");
+      const recObj = {
         date: $("expDate").value || today(),
         cat: $("expCat").value,
         desc: desc,
         amt: amt,
         receipt: $("expRec").value,
-        photo: photoData || ""
-      });
+        photo: finalPhoto
+      };
+      if (isEdit) {
+        exps[EDIT_EXP_INDEX] = recObj;
+      } else {
+        exps.unshift(recObj);
+      }
       if (saveStore("ch_expenses", exps)) {
-        $("expDesc").value = "";
-        $("expAmt").value = "";
-        fileInput.value = "";
+        cancelEditExpense();
         renderExpenses();
         renderDashboard();
-        alert("Expense saved ✓");
+        alert(isEdit ? "Expense updated ✓" : "Expense saved ✓");
       }
     };
 
@@ -2164,6 +2481,45 @@
     } else {
       saveRecord("");
     }
+  };
+
+  window.editExpense = function(i) {
+    const exps = loadStore("ch_expenses", []);
+    const e = exps[i];
+    if (!e) return;
+    EDIT_EXP_INDEX = i;
+    $("expDate").value = e.date || today();
+    const catSel = $("expCat");
+    if (e.cat && ![...catSel.options].some(o => o.value === e.cat)) {
+      const opt = document.createElement("option");
+      opt.value = e.cat;
+      opt.textContent = e.cat;
+      catSel.appendChild(opt);
+    }
+    catSel.value = e.cat || catSel.options[0].value;
+    $("expDesc").value = e.desc || "";
+    $("expAmt").value = e.amt !== undefined ? e.amt : "";
+    $("expRec").value = e.receipt || "Yes";
+    $("expPhoto").value = "";
+    if ($("expRemovePhoto")) $("expRemovePhoto").checked = false;
+    if ($("expPhotoKeepInfo")) $("expPhotoKeepInfo").style.display = e.photo ? "block" : "none";
+    $("expFormTitle").textContent = "✏️ Edit Business Expense";
+    $("expSaveBtn").textContent = "💾 Update Expense";
+    $("expCancelWrap").style.display = "block";
+    $("expFormCard").scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  window.cancelEditExpense = function() {
+    EDIT_EXP_INDEX = -1;
+    $("expDate").value = today();
+    $("expDesc").value = "";
+    $("expAmt").value = "";
+    $("expPhoto").value = "";
+    if ($("expRemovePhoto")) $("expRemovePhoto").checked = false;
+    if ($("expPhotoKeepInfo")) $("expPhotoKeepInfo").style.display = "none";
+    $("expFormTitle").textContent = "💸 Record Business Expense (IRD Ready)";
+    $("expSaveBtn").textContent = "+ Save Expense";
+    $("expCancelWrap").style.display = "none";
   };
 
   function renderExpenses() {
@@ -2178,6 +2534,7 @@
         </div>
         <div class="list-row-actions">
           ${e.photo ? `<button class="btn sm dark" type="button" onclick="viewReceipt(${i})">🧾 View</button>` : ''}
+          <button class="btn sm dark" type="button" onclick="editExpense(${i})">✏️ Edit</button>
           <button class="btn sm danger" type="button" onclick="delExpense(${i})">Del</button>
         </div>
       </div>
@@ -2199,6 +2556,8 @@
     if (!confirm("Delete expense?")) return;
     const exps = loadStore("ch_expenses", []);
     exps.splice(i, 1);
+    if (EDIT_EXP_INDEX === i) cancelEditExpense();
+    else if (EDIT_EXP_INDEX > i) EDIT_EXP_INDEX--;
     saveStore("ch_expenses", exps);
     renderExpenses();
     renderDashboard();
@@ -2274,6 +2633,311 @@
       renderDashboard();
       alert("Added to fleet ✓");
     }
+  };
+
+  // ===================== MONTHLY BILL TRACKER (Google Sheet Format) =====================
+  const BILL_COLS = [
+    { gross: "mortgageGross", pct: "mortgagePct", label: "Mortgage" },
+    { gross: "tararuaGross", pct: "tararuaPct", label: "Tararua rates" },
+    { gross: "horizonGross", pct: "horizonPct", label: "Horizon rates" },
+    { gross: "powerGross", pct: "powerPct", label: "Power" },
+    { gross: "broadbandGross", pct: "broadbandPct", label: "Broadband" },
+    { gross: "otherGross", pct: "otherPct", label: "Other Bills" }
+  ];
+
+  function getMonthlyBills() {
+    let rows = loadStore("ch_monthly_bills", null);
+    if (!Array.isArray(rows) || !rows.length) {
+      rows = JSON.parse(JSON.stringify(DEFAULT_MONTHLY_BILLS));
+      try { localStorage.setItem("ch_monthly_bills", JSON.stringify(rows)); } catch (e) {}
+    }
+    return rows;
+  }
+
+  function formatMonthLabel(ym) {
+    const parts = String(ym || "").split("-");
+    if (parts.length !== 2) return ym || "";
+    const y = parseInt(parts[0], 10), m = parseInt(parts[1], 10);
+    if (!y || !m) return ym;
+    return new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString("en-NZ", { month: "long", year: "numeric", timeZone: "UTC" });
+  }
+
+  function fyFromYm(ym) {
+    const parts = String(ym || "").split("-");
+    const y = parseInt(parts[0], 10), m = parseInt(parts[1], 10);
+    if (!y || !m) return "FY2027-28";
+    const startYear = m >= 4 ? y : y - 1;
+    const endShort = String((startYear + 1) % 100).padStart(2, "0");
+    return `FY${startYear}-${endShort}`;
+  }
+
+  function calcBillRow(r) {
+    let totalGross = 0, totalClaim = 0, hasGross = false, hasClaim = false;
+    const claims = {};
+    BILL_COLS.forEach(c => {
+      const g = r[c.gross];
+      const p = r[c.pct];
+      const gOk = g !== null && g !== undefined && g !== "" && !isNaN(Number(g));
+      const pOk = p !== null && p !== undefined && p !== "" && !isNaN(Number(p));
+      if (gOk) {
+        const gv = Number(g);
+        const pv = pOk ? Number(p) : 0;
+        const cl = gv * (pv / 100);
+        claims[c.gross] = cl;
+        totalGross += gv;
+        totalClaim += cl;
+        hasGross = true;
+        hasClaim = true;
+      } else {
+        claims[c.gross] = null;
+      }
+    });
+    return {
+      claims,
+      totalGross: hasGross ? totalGross : null,
+      totalClaim: hasClaim ? totalClaim : null
+    };
+  }
+
+  function fmtOptMoney(v) {
+    return v === null || v === undefined || isNaN(v) ? "" : money(v);
+  }
+
+  function renderMonthlyBills() {
+    const rows = getMonthlyBills();
+    const tbody = $("monthlyBillBody");
+    if (!tbody) return;
+
+    const groups = [];
+    const groupMap = {};
+    rows.forEach((r, idx) => {
+      const fy = r.fy || fyFromYm(r.ym);
+      if (!groupMap[fy]) {
+        groupMap[fy] = { fy, items: [] };
+        groups.push(groupMap[fy]);
+      }
+      groupMap[fy].items.push({ row: r, idx });
+    });
+
+    const fyBanner = (fy, items) => {
+      if (fy === "FY2026-27") return "Financial Year 2026-27 (Calendar Months: December 2026 – March 2027)";
+      if (fy === "FY2027-28") return "Financial Year 2027-28 (Calendar Months: April 2027 – March 2028)";
+      const first = formatMonthLabel(items[0].row.ym);
+      const last = formatMonthLabel(items[items.length - 1].row.ym);
+      return `Financial Year ${fy.replace("FY", "")} (Calendar Months: ${first} – ${last})`;
+    };
+
+    const sumGroup = (items) => {
+      const s = { gross: {}, claim: {}, totalGross: 0, totalClaim: 0 };
+      BILL_COLS.forEach(c => { s.gross[c.gross] = 0; s.claim[c.gross] = 0; });
+      items.forEach(({ row }) => {
+        const calc = calcBillRow(row);
+        BILL_COLS.forEach(c => {
+          const g = row[c.gross];
+          if (g !== null && g !== undefined && g !== "" && !isNaN(Number(g))) s.gross[c.gross] += Number(g);
+          if (calc.claims[c.gross] !== null) s.claim[c.gross] += calc.claims[c.gross];
+        });
+        if (calc.totalGross !== null) s.totalGross += calc.totalGross;
+        if (calc.totalClaim !== null) s.totalClaim += calc.totalClaim;
+      });
+      return s;
+    };
+
+    let htmlRows = "";
+    const grand = { gross: {}, claim: {}, totalGross: 0, totalClaim: 0 };
+    BILL_COLS.forEach(c => { grand.gross[c.gross] = 0; grand.claim[c.gross] = 0; });
+    let activeMonths = 0;
+
+    groups.forEach(g => {
+      htmlRows += `<tr class="bill-sec-row"><td colspan="22">${escHtml(fyBanner(g.fy, g.items))}</td></tr>`;
+      g.items.forEach(({ row, idx }) => {
+        const calc = calcBillRow(row);
+        if (calc.totalClaim !== null && calc.totalClaim > 0) activeMonths++;
+        htmlRows += `<tr data-bill-idx="${idx}">
+          <td>${escHtml(formatMonthLabel(row.ym))}</td>
+          <td>${escHtml(row.fy || fyFromYm(row.ym))}</td>
+          ${BILL_COLS.map(c => {
+            const gVal = row[c.gross] !== null && row[c.gross] !== undefined ? row[c.gross] : "";
+            const pVal = row[c.pct] !== null && row[c.pct] !== undefined ? row[c.pct] : "";
+            const clVal = calc.claims[c.gross];
+            return `
+              <td><input class="bill-inp" type="number" step="0.01" placeholder="—" value="${escHtml(gVal)}" oninput="onBillInput(${idx},'${c.gross}',this.value)" onchange="commitBillChanges()"></td>
+              <td><input class="bill-inp pct" type="number" step="0.01" placeholder="—" value="${escHtml(pVal)}" oninput="onBillInput(${idx},'${c.pct}',this.value)" onchange="commitBillChanges()">%</td>
+              <td class="bill-calc" id="bcl_${idx}_${c.gross}">${fmtOptMoney(clVal)}</td>
+            `;
+          }).join("")}
+          <td class="bill-calc" id="btg_${idx}">${fmtOptMoney(calc.totalGross)}</td>
+          <td class="bill-tot-col" id="btc_${idx}">${fmtOptMoney(calc.totalClaim)}</td>
+        </tr>`;
+      });
+
+      const sub = sumGroup(g.items);
+      BILL_COLS.forEach(c => {
+        grand.gross[c.gross] += sub.gross[c.gross];
+        grand.claim[c.gross] += sub.claim[c.gross];
+      });
+      grand.totalGross += sub.totalGross;
+      grand.totalClaim += sub.totalClaim;
+
+      const fySafe = g.fy.replace(/[^A-Za-z0-9_-]/g, "_");
+      htmlRows += `<tr class="bill-sub-row">
+        <td>Subtotal ${escHtml(g.fy)} (${g.items.length} Months)</td>
+        <td>${escHtml(g.fy)}</td>
+        ${BILL_COLS.map(c => `
+          <td id="bsubg_${fySafe}_${c.gross}">${money(sub.gross[c.gross])}</td>
+          <td>—</td>
+          <td id="bsubc_${fySafe}_${c.gross}">${money(sub.claim[c.gross])}</td>
+        `).join("")}
+        <td id="bsubtg_${fySafe}">${money(sub.totalGross)}</td>
+        <td id="bsubtc_${fySafe}">${money(sub.totalClaim)}</td>
+      </tr>`;
+    });
+
+    htmlRows += `<tr class="bill-grand-row">
+      <td>Grand Total (${groups.map(x => x.fy).join(" &amp; ")})</td>
+      <td>All Periods</td>
+      ${BILL_COLS.map(c => `
+        <td id="bgrandg_${c.gross}">${money(grand.gross[c.gross])}</td>
+        <td>—</td>
+        <td id="bgrandc_${c.gross}">${money(grand.claim[c.gross])}</td>
+      `).join("")}
+      <td id="bgrandtg">${money(grand.totalGross)}</td>
+      <td id="bgrandtc">${money(grand.totalClaim)}</td>
+    </tr>`;
+
+    tbody.innerHTML = htmlRows;
+
+    const fy1Sum = groupMap["FY2026-27"] ? sumGroup(groupMap["FY2026-27"].items).totalClaim : 0;
+    const fy2Sum = groupMap["FY2027-28"] ? sumGroup(groupMap["FY2027-28"].items).totalClaim : 0;
+    const avg = activeMonths > 0 ? grand.totalClaim / activeMonths : 0;
+    if ($("billKpiTotal")) $("billKpiTotal").textContent = money(grand.totalClaim);
+    if ($("billKpiFy1")) $("billKpiFy1").textContent = money(fy1Sum);
+    if ($("billKpiFy2")) $("billKpiFy2").textContent = money(fy2Sum);
+    if ($("billKpiAvg")) $("billKpiAvg").textContent = money(avg);
+    if ($("billKpiActiveSub")) $("billKpiActiveSub").textContent = `${activeMonths} active month(s)`;
+  }
+
+  window.onBillInput = function(idx, field, val) {
+    const rows = getMonthlyBills();
+    if (!rows[idx]) return;
+    rows[idx][field] = val === "" ? null : Number(val);
+    try { localStorage.setItem("ch_monthly_bills", JSON.stringify(rows)); } catch (e) {}
+
+    // Update row cells in-place without losing focus
+    const calc = calcBillRow(rows[idx]);
+    BILL_COLS.forEach(c => {
+      const el = $("bcl_" + idx + "_" + c.gross);
+      if (el) el.textContent = fmtOptMoney(calc.claims[c.gross]);
+    });
+    const tgEl = $("btg_" + idx); if (tgEl) tgEl.textContent = fmtOptMoney(calc.totalGross);
+    const tcEl = $("btc_" + idx); if (tcEl) tcEl.textContent = fmtOptMoney(calc.totalClaim);
+
+    // Update subtotals, grand totals, and KPI cards
+    const groups = {};
+    let activeMonths = 0;
+    rows.forEach(r => {
+      const fy = r.fy || fyFromYm(r.ym);
+      if (!groups[fy]) groups[fy] = [];
+      groups[fy].push(r);
+    });
+    const grand = { gross: {}, claim: {}, totalGross: 0, totalClaim: 0 };
+    BILL_COLS.forEach(c => { grand.gross[c.gross] = 0; grand.claim[c.gross] = 0; });
+
+    Object.keys(groups).forEach(fy => {
+      const sub = { gross: {}, claim: {}, totalGross: 0, totalClaim: 0 };
+      BILL_COLS.forEach(c => { sub.gross[c.gross] = 0; sub.claim[c.gross] = 0; });
+      groups[fy].forEach(r => {
+        const cRow = calcBillRow(r);
+        if (cRow.totalClaim !== null && cRow.totalClaim > 0) activeMonths++;
+        BILL_COLS.forEach(c => {
+          const g = r[c.gross];
+          if (g !== null && g !== undefined && g !== "" && !isNaN(Number(g))) sub.gross[c.gross] += Number(g);
+          if (cRow.claims[c.gross] !== null) sub.claim[c.gross] += cRow.claims[c.gross];
+        });
+        if (cRow.totalGross !== null) sub.totalGross += cRow.totalGross;
+        if (cRow.totalClaim !== null) sub.totalClaim += cRow.totalClaim;
+      });
+      const fySafe = fy.replace(/[^A-Za-z0-9_-]/g, "_");
+      BILL_COLS.forEach(c => {
+        const sg = $("bsubg_" + fySafe + "_" + c.gross); if (sg) sg.textContent = money(sub.gross[c.gross]);
+        const sc = $("bsubc_" + fySafe + "_" + c.gross); if (sc) sc.textContent = money(sub.claim[c.gross]);
+        grand.gross[c.gross] += sub.gross[c.gross];
+        grand.claim[c.gross] += sub.claim[c.gross];
+      });
+      const stg = $("bsubtg_" + fySafe); if (stg) stg.textContent = money(sub.totalGross);
+      const stc = $("bsubtc_" + fySafe); if (stc) stc.textContent = money(sub.totalClaim);
+      grand.totalGross += sub.totalGross;
+      grand.totalClaim += sub.totalClaim;
+    });
+
+    BILL_COLS.forEach(c => {
+      const gg = $("bgrandg_" + c.gross); if (gg) gg.textContent = money(grand.gross[c.gross]);
+      const gc = $("bgrandc_" + c.gross); if (gc) gc.textContent = money(grand.claim[c.gross]);
+    });
+    if ($("bgrandtg")) $("bgrandtg").textContent = money(grand.totalGross);
+    if ($("bgrandtc")) $("bgrandtc").textContent = money(grand.totalClaim);
+
+    const fy1Sum = groups["FY2026-27"] ? groups["FY2026-27"].reduce((a, r) => a + (calcBillRow(r).totalClaim || 0), 0) : 0;
+    const fy2Sum = groups["FY2027-28"] ? groups["FY2027-28"].reduce((a, r) => a + (calcBillRow(r).totalClaim || 0), 0) : 0;
+    const avg = activeMonths > 0 ? grand.totalClaim / activeMonths : 0;
+    if ($("billKpiTotal")) $("billKpiTotal").textContent = money(grand.totalClaim);
+    if ($("billKpiFy1")) $("billKpiFy1").textContent = money(fy1Sum);
+    if ($("billKpiFy2")) $("billKpiFy2").textContent = money(fy2Sum);
+    if ($("billKpiAvg")) $("billKpiAvg").textContent = money(avg);
+    if ($("billKpiActiveSub")) $("billKpiActiveSub").textContent = `${activeMonths} active month(s)`;
+  };
+
+  window.commitBillChanges = function() {
+    saveStore("ch_monthly_bills", getMonthlyBills());
+  };
+
+  window.addNextBillMonth = function() {
+    const rows = getMonthlyBills();
+    const last = rows[rows.length - 1] || { ym: "2028-03", mortgagePct: 15.0, tararuaPct: 15.0, horizonPct: 15.0, powerPct: 20.0, broadbandPct: 30.0, otherPct: 0 };
+    const [y, m] = String(last.ym).split("-").map(Number);
+    const nextDate = new Date(Date.UTC(y, m, 1));
+    const nextYm = `${nextDate.getUTCFullYear()}-${String(nextDate.getUTCMonth() + 1).padStart(2, "0")}`;
+    rows.push({
+      ym: nextYm,
+      fy: fyFromYm(nextYm),
+      mortgageGross: null, mortgagePct: last.mortgagePct ?? 15.0,
+      tararuaGross: null, tararuaPct: last.tararuaPct ?? 15.0,
+      horizonGross: null, horizonPct: last.horizonPct ?? 15.0,
+      powerGross: null, powerPct: last.powerPct ?? 20.0,
+      broadbandGross: null, broadbandPct: last.broadbandPct ?? 30.0,
+      otherGross: null, otherPct: last.otherPct ?? 0
+    });
+    if (saveStore("ch_monthly_bills", rows)) renderMonthlyBills();
+  };
+
+  window.resetMonthlyBillsDefaults = function() {
+    if (!confirm("Reset Monthly Bill Tracker back to the original Google Sheet defaults?")) return;
+    const rows = JSON.parse(JSON.stringify(DEFAULT_MONTHLY_BILLS));
+    if (saveStore("ch_monthly_bills", rows)) renderMonthlyBills();
+  };
+
+  window.exportMonthlyBillsCSV = function() {
+    const rows = getMonthlyBills();
+    let csv = "Calendar Month,Tax Year,Mortgage Gross,Claim %,Mortgage Claim,Tararua rates,Claim %,Tararua rates Claim,Horizon rates,Claim %,Horizon Claim,Power Gross,Claim %,Power Claim,Broadband Gross,Claim %,Broadband Claim,Other Bills Gross,Claim %,Other Claim,Total Gross Bills,Total Business Claim\n";
+    rows.forEach(r => {
+      const calc = calcBillRow(r);
+      const cols = [formatMonthLabel(r.ym), r.fy || fyFromYm(r.ym)];
+      BILL_COLS.forEach(c => {
+        cols.push(r[c.gross] !== null && r[c.gross] !== undefined ? Number(r[c.gross]).toFixed(2) : "");
+        cols.push(r[c.pct] !== null && r[c.pct] !== undefined ? Number(r[c.pct]).toFixed(2) + "%" : "");
+        cols.push(calc.claims[c.gross] !== null ? calc.claims[c.gross].toFixed(2) : "");
+      });
+      cols.push(calc.totalGross !== null ? calc.totalGross.toFixed(2) : "");
+      cols.push(calc.totalClaim !== null ? calc.totalClaim.toFixed(2) : "");
+      csv += cols.map(csvCell).join(",") + "\n";
+    });
+    const blob = new Blob([csv], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `CompleteHire_Monthly_Bill_Tracker_${today()}.csv`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
 
   function renderFleet() {
@@ -2544,6 +3208,84 @@
     return dateStr >= from && dateStr <= to;
   }
 
+  /** Days in a calendar month (YYYY-MM) */
+  function daysInMonth(y, m) { // m = 1-12
+    return new Date(y, m, 0).getDate();
+  }
+
+  /**
+   * Calculate home-office claimable amount for a period.
+   * Rules:
+   * - Only from bizStartDate onwards
+   * - Each calendar month: full monthly amount × (days covered / days in month) × claim%
+   * - December 2026 special start is handled automatically via bizStartDate
+   */
+  function calcHomeOfficeClaims(fromStr, toStr) {
+    const s = getSettings();
+    const pct = (Number(s.homeClaimPct) || 19.81) / 100;
+    const start = s.bizStartDate || "2026-12-05";
+    const cats = [
+      { key: "monthlyPower", label: "Home Power (19.81%)" },
+      { key: "monthlyWifi", label: "Home Wi-Fi / Internet (19.81%)" },
+      { key: "monthlyInsurance", label: "Home Insurance (19.81%)" },
+      { key: "monthlyCouncil", label: "Tararua District Council Rates (19.81%)" },
+      { key: "monthlyHorizon", label: "Horizon Regional Council Rates (19.81%)" },
+      { key: "monthlyMortgageInt", label: "Mortgage Interest (19.81%)" }
+    ];
+
+    const result = { total: 0, byCat: {}, details: [] };
+    if (!fromStr || !toStr || fromStr > toStr) return result;
+
+    // Clamp period start to business start
+    const effectiveFrom = fromStr < start ? start : fromStr;
+    if (effectiveFrom > toStr) return result;
+
+    const fromD = new Date(effectiveFrom + "T00:00:00");
+    const toD = new Date(toStr + "T00:00:00");
+
+    // Iterate month by month
+    let y = fromD.getFullYear();
+    let m = fromD.getMonth() + 1; // 1-12
+
+    while (true) {
+      const monthStart = new Date(y, m - 1, 1);
+      const monthEnd = new Date(y, m, 0); // last day of month
+      const dim = monthEnd.getDate();
+
+      // Overlap of [effectiveFrom, toStr] with this month
+      const overlapStart = new Date(Math.max(fromD.getTime(), monthStart.getTime()));
+      const overlapEnd = new Date(Math.min(toD.getTime(), monthEnd.getTime()));
+      if (overlapStart > overlapEnd) {
+        // next month
+      } else {
+        const daysCovered = Math.round((overlapEnd - overlapStart) / 86400000) + 1;
+        const fraction = daysCovered / dim;
+
+        cats.forEach(c => {
+          const monthly = Number(s[c.key]) || 0;
+          if (monthly <= 0) return;
+          const claim = Math.round(monthly * fraction * pct * 100) / 100;
+          if (claim < 0.01) return;
+          result.byCat[c.label] = (result.byCat[c.label] || 0) + claim;
+          result.total += claim;
+        });
+
+        if (daysCovered > 0) {
+          result.details.push({ year: y, month: m, days: daysCovered, dim, fraction: Math.round(fraction * 1000) / 10 });
+        }
+      }
+
+      // Advance to next month
+      m++;
+      if (m > 12) { m = 1; y++; }
+      if (new Date(y, m - 1, 1) > toD) break;
+      if (y > toD.getFullYear() + 1) break; // safety
+    }
+
+    result.total = Math.round(result.total * 100) / 100;
+    return result;
+  }
+
   window.generateReports = function() {
     const period = $("repPeriod").value;
     const { from, to } = getPeriodRange(period);
@@ -2588,6 +3330,14 @@
       }
     });
 
+    // Home Office / Garage fixed claims (auto-calculated)
+    const homeClaims = calcHomeOfficeClaims(from, to);
+    Object.keys(homeClaims.byCat).forEach(cat => {
+      const amt = homeClaims.byCat[cat];
+      expByCat[cat] = (expByCat[cat] || 0) + amt;
+      totalExp += amt;
+    });
+
     // Purchases
     let totalPur = 0;
     purs.forEach(p => {
@@ -2624,6 +3374,16 @@
           <tr class="total-row"><td>Total Expenses</td><td class="right">${money(totalExp)}</td></tr>
         </table>
       </div>
+    `;
+    if (homeClaims.total > 0) {
+      plHtml += `
+      <div style="font-size:11px;color:var(--muted);margin:6px 0 12px;padding:8px;background:var(--card2,#f8f9fa);border-radius:6px;">
+        <strong>Home Office / Garage claim included:</strong> ${money(homeClaims.total)}
+        (Power, Wi-Fi, Insurance, Tararua Council, Horizon Rates &amp; Mortgage Interest @ ${s.homeClaimPct || 19.81}% business use.
+        Calculated day-by-day from business start ${escHtml(s.bizStartDate || "2026-12-05")}).
+      </div>`;
+    }
+    plHtml += `
       <div class="report-section">
         <h4>Net Result</h4>
         <table class="report-table">
@@ -2949,6 +3709,7 @@
         if (Array.isArray(data.kmlogs)) saveStore("ch_kmlogs", data.kmlogs);
         if (Array.isArray(data.fleet)) saveStore("ch_fleet", data.fleet);
         if (Array.isArray(data.loans)) saveStore("ch_loans", data.loans);
+        if (Array.isArray(data.monthlyBills)) saveStore("ch_monthly_bills", data.monthlyBills);
         $("cloudWelcomeModal").classList.remove("open");
         applySettingsUI();
         refreshDatalists();
@@ -2983,12 +3744,13 @@
       expenses: loadStore("ch_expenses", []),
       kmlogs: loadStore("ch_kmlogs", []),
       fleet: loadStore("ch_fleet", DEFAULT_EQUIPMENT),
-      loans: loadStore("ch_loans", [])
+      loans: loadStore("ch_loans", []),
+      monthlyBills: loadStore("ch_monthly_bills", DEFAULT_MONTHLY_BILLS)
     };
   }
 
   function applySnapshot(d) {
-    const map = { settings: "ch_settings", invoices: "ch_invoices", purchases: "ch_purchases", expenses: "ch_expenses", kmlogs: "ch_kmlogs", fleet: "ch_fleet", loans: "ch_loans" };
+    const map = { settings: "ch_settings", invoices: "ch_invoices", purchases: "ch_purchases", expenses: "ch_expenses", kmlogs: "ch_kmlogs", fleet: "ch_fleet", loans: "ch_loans", monthlyBills: "ch_monthly_bills" };
     Object.keys(map).forEach(function(k) {
       if (d[k] !== undefined && d[k] !== null) {
         try { localStorage.setItem(map[k], JSON.stringify(d[k])); }
@@ -2999,7 +3761,7 @@
 
   function localHasData() {
     if (localStorage.getItem("ch_settings") || localStorage.getItem("ch_fleet")) return true;
-    return ["ch_invoices", "ch_purchases", "ch_expenses", "ch_kmlogs", "ch_loans"].some(function(k) {
+    return ["ch_invoices", "ch_purchases", "ch_expenses", "ch_kmlogs", "ch_loans", "ch_monthly_bills"].some(function(k) {
       const v = loadStore(k, []);
       return Array.isArray(v) && v.length > 0;
     });
