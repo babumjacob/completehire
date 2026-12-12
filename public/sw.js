@@ -1,6 +1,6 @@
 // Complete Hire Pro – service worker: lets the app open offline.
 // Never caches /api/* (data always goes to the server / local storage).
-const CACHE = "completehire-shell-v6";
+const CACHE = "completehire-shell-v8";
 const SHELL = ["/", "/manifest.webmanifest", "/icon.svg", "/icon-192.png", "/icon-512.png"];
 
 self.addEventListener("install", (e) => {

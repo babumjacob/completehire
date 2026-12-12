@@ -241,6 +241,26 @@
   .bill-inp:focus { outline: none; border-color: var(--lime); background: #14141b; }
   .bill-calc { color: #cbd5e1; font-variant-numeric: tabular-nums; }
   .bill-tot-col { font-weight: 800; color: var(--lime); font-variant-numeric: tabular-nums; }
+  .bill-th-edit { cursor: pointer; transition: color 0.15s, background 0.15s; }
+  .bill-th-edit:hover { color: var(--lime); background: #23232d; }
+  .bill-col-mgr {
+    background: #14141a;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .bill-col-item {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr 1.2fr 0.7fr auto;
+    gap: 6px;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  @media (max-width: 700px) {
+    .bill-col-item { grid-template-columns: 1fr 1fr; }
+  }
 
   .btn {
     background: var(--lime);
@@ -1189,8 +1209,9 @@
         <span>🏠 Complete Hire LTC Limited — Monthly Bill &amp; Home Office Tracker</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button class="btn sm" type="button" onclick="addNextBillMonth()">+ Add Month</button>
+          <button class="btn sm dark" type="button" onclick="toggleBillColManager()">⚙️ Edit / Add Columns</button>
           <button class="btn sm dark" type="button" onclick="exportMonthlyBillsCSV()">📥 Export CSV</button>
-          <button class="btn sm dark" type="button" onclick="resetMonthlyBillsDefaults()">↺ Reset Sheet Defaults</button>
+          <button class="btn sm dark" type="button" onclick="resetMonthlyBillsDefaults()">↺ Reset Defaults</button>
         </div>
       </div>
       <p style="font-size:11.5px;color:var(--muted);margin-bottom:12px;">
@@ -1220,34 +1241,11 @@
         </div>
       </div>
 
+      <div id="billColManager" class="bill-col-mgr" style="display:none;"></div>
+
       <div class="bill-table-wrap">
         <table class="bill-table" id="monthlyBillTable">
-          <thead>
-            <tr>
-              <th>Calendar Month</th>
-              <th>Tax Year</th>
-              <th>Mortgage Gross</th>
-              <th>Claim %</th>
-              <th>Mortgage Claim</th>
-              <th>Tararua rates</th>
-              <th>Claim %</th>
-              <th>Tararua rates Claim</th>
-              <th>Horizon rates</th>
-              <th>Claim %</th>
-              <th>Horizon Claim</th>
-              <th>Power Gross</th>
-              <th>Claim %</th>
-              <th>Power Claim</th>
-              <th>Broadband Gross</th>
-              <th>Claim %</th>
-              <th>Broadband Claim</th>
-              <th>Other Bills Gross</th>
-              <th>Claim %</th>
-              <th>Other Claim</th>
-              <th>Total Gross Bills</th>
-              <th>Total Business Claim</th>
-            </tr>
-          </thead>
+          <thead id="monthlyBillHead"></thead>
           <tbody id="monthlyBillBody"></tbody>
         </table>
       </div>
@@ -1462,7 +1460,7 @@
     monthlyMortgageInt: 0   // Mortgage Interest
   };
 
-  const SYNC_KEYS_LIST = ["ch_settings","ch_invoices","ch_purchases","ch_expenses","ch_kmlogs","ch_fleet","ch_loans","ch_monthly_bills"];
+  const SYNC_KEYS_LIST = ["ch_settings","ch_invoices","ch_purchases","ch_expenses","ch_kmlogs","ch_fleet","ch_loans","ch_monthly_bills","ch_bill_cols"];
 
   function $(id) { return document.getElementById(id); }
 
@@ -2635,15 +2633,50 @@
     }
   };
 
-  // ===================== MONTHLY BILL TRACKER (Google Sheet Format) =====================
-  const BILL_COLS = [
-    { gross: "mortgageGross", pct: "mortgagePct", label: "Mortgage" },
-    { gross: "tararuaGross", pct: "tararuaPct", label: "Tararua rates" },
-    { gross: "horizonGross", pct: "horizonPct", label: "Horizon rates" },
-    { gross: "powerGross", pct: "powerPct", label: "Power" },
-    { gross: "broadbandGross", pct: "broadbandPct", label: "Broadband" },
-    { gross: "otherGross", pct: "otherPct", label: "Other Bills" }
+  // ===================== MONTHLY BILL TRACKER (Dynamic Columns & Google Sheet Format) =====================
+  const DEFAULT_BILL_COLS = [
+    { id: "mortgage", grossName: "Mortgage Gross", pctName: "Claim %", claimName: "Mortgage Claim", defaultPct: 19.81 },
+    { id: "tararua", grossName: "Tararua rates", pctName: "Claim %", claimName: "Tararua rates Claim", defaultPct: 19.81 },
+    { id: "horizon", grossName: "Horizon rates", pctName: "Claim %", claimName: "Horizon Claim", defaultPct: 19.81 },
+    { id: "power", grossName: "Power Gross", pctName: "Claim %", claimName: "Power Claim", defaultPct: 19.81 },
+    { id: "broadband", grossName: "Broadband Gross", pctName: "Claim %", claimName: "Broadband Claim", defaultPct: 30.0 },
+    { id: "other", grossName: "Other Bills Gross", pctName: "Claim %", claimName: "Other Claim", defaultPct: 0 }
   ];
+  const DEFAULT_BILL_HEADERS = {
+    month: "Calendar Month",
+    fy: "Tax Year",
+    totalGross: "Total Gross Bills",
+    totalClaim: "Total Business Claim"
+  };
+
+  function getBillCols() {
+    let cols = loadStore("ch_bill_cols", null);
+    if (!Array.isArray(cols) || !cols.length) {
+      cols = JSON.parse(JSON.stringify(DEFAULT_BILL_COLS));
+      try { localStorage.setItem("ch_bill_cols", JSON.stringify(cols)); } catch (e) {}
+    }
+    return cols.map(c => ({
+      id: c.id,
+      gross: c.id + "Gross",
+      pct: c.id + "Pct",
+      ov: c.id + "ClaimOv",
+      grossName: c.grossName || "Gross",
+      pctName: c.pctName || "Claim %",
+      claimName: c.claimName || "Claim",
+      defaultPct: c.defaultPct !== undefined ? Number(c.defaultPct) : 0
+    }));
+  }
+
+  function getBillHeaders() {
+    const s = getSettings();
+    return { ...DEFAULT_BILL_HEADERS, ...(s.billHeaders || {}) };
+  }
+
+  function saveBillHeaders(h) {
+    const s = getSettings();
+    s.billHeaders = h;
+    saveStore("ch_settings", s);
+  }
 
   function getMonthlyBills() {
     let rows = loadStore("ch_monthly_bills", null);
@@ -2671,43 +2704,207 @@
     return `FY${startYear}-${endShort}`;
   }
 
-  function calcBillRow(r) {
+  function calcBillRow(r, cols) {
+    const BILL_COLS = cols || getBillCols();
     let totalGross = 0, totalClaim = 0, hasGross = false, hasClaim = false;
     const claims = {};
     BILL_COLS.forEach(c => {
       const g = r[c.gross];
       const p = r[c.pct];
+      const ov = r[c.ov];
       const gOk = g !== null && g !== undefined && g !== "" && !isNaN(Number(g));
       const pOk = p !== null && p !== undefined && p !== "" && !isNaN(Number(p));
+      const ovOk = ov !== null && ov !== undefined && ov !== "" && !isNaN(Number(ov));
       if (gOk) {
-        const gv = Number(g);
-        const pv = pOk ? Number(p) : 0;
-        const cl = gv * (pv / 100);
-        claims[c.gross] = cl;
-        totalGross += gv;
-        totalClaim += cl;
+        totalGross += Number(g);
         hasGross = true;
+      }
+      if (ovOk) {
+        const cl = Number(ov);
+        claims[c.gross] = cl;
+        totalClaim += cl;
+        hasClaim = true;
+      } else if (gOk) {
+        const cl = Number(g) * ((pOk ? Number(p) : 0) / 100);
+        claims[c.gross] = cl;
+        totalClaim += cl;
         hasClaim = true;
       } else {
         claims[c.gross] = null;
       }
     });
+    const tgOvOk = r.totalGrossOv !== null && r.totalGrossOv !== undefined && r.totalGrossOv !== "" && !isNaN(Number(r.totalGrossOv));
+    const tcOvOk = r.totalClaimOv !== null && r.totalClaimOv !== undefined && r.totalClaimOv !== "" && !isNaN(Number(r.totalClaimOv));
     return {
       claims,
-      totalGross: hasGross ? totalGross : null,
-      totalClaim: hasClaim ? totalClaim : null
+      totalGross: tgOvOk ? Number(r.totalGrossOv) : (hasGross ? totalGross : null),
+      totalClaim: tcOvOk ? Number(r.totalClaimOv) : (hasClaim ? totalClaim : null)
     };
   }
 
-  function fmtOptMoney(v) {
-    return v === null || v === undefined || isNaN(v) ? "" : money(v);
+  function fmtOptInput(v) {
+    return v === null || v === undefined || isNaN(v) ? "" : Number(v).toFixed(2);
   }
 
-  function renderMonthlyBills() {
-    const rows = getMonthlyBills();
-    const tbody = $("monthlyBillBody");
-    if (!tbody) return;
+  window.renameBillHeader = function(type, colIdx, field) {
+    if (type === "fixed") {
+      const h = getBillHeaders();
+      const next = prompt("Edit column header name:", h[field] || "");
+      if (next === null) return;
+      const trimmed = next.trim();
+      if (!trimmed) return;
+      h[field] = trimmed;
+      saveBillHeaders(h);
+      renderMonthlyBills();
+      if ($("billColManager") && $("billColManager").style.display !== "none") renderBillColManager();
+    } else {
+      const cols = loadStore("ch_bill_cols", JSON.parse(JSON.stringify(DEFAULT_BILL_COLS)));
+      if (!cols[colIdx]) return;
+      const next = prompt("Edit column header name:", cols[colIdx][field] || "");
+      if (next === null) return;
+      const trimmed = next.trim();
+      if (!trimmed) return;
+      cols[colIdx][field] = trimmed;
+      if (saveStore("ch_bill_cols", cols)) {
+        renderMonthlyBills();
+        if ($("billColManager") && $("billColManager").style.display !== "none") renderBillColManager();
+      }
+    }
+  };
 
+  window.toggleBillColManager = function() {
+    const el = $("billColManager");
+    if (!el) return;
+    if (el.style.display === "none") {
+      renderBillColManager();
+      el.style.display = "block";
+    } else {
+      el.style.display = "none";
+    }
+  };
+
+  function renderBillColManager() {
+    const el = $("billColManager");
+    if (!el) return;
+    const cols = getBillCols();
+    const h = getBillHeaders();
+    el.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong style="font-size:13px;color:var(--lime);">⚙️ Edit, Add or Delete Bill Columns</strong>
+        <button class="btn sm dark" type="button" onclick="toggleBillColManager()">✕ Close</button>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">
+        Tip: You can also click any column header directly in the table below to rename it.
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-bottom:10px;">
+        <div><span class="label">Month Header</span><input class="input" style="padding:6px;font-size:12px;" value="${escHtml(h.month)}" onchange="updateFixedBillHeader('month',this.value)"></div>
+        <div><span class="label">Tax Year Header</span><input class="input" style="padding:6px;font-size:12px;" value="${escHtml(h.fy)}" onchange="updateFixedBillHeader('fy',this.value)"></div>
+        <div><span class="label">Total Gross Header</span><input class="input" style="padding:6px;font-size:12px;" value="${escHtml(h.totalGross)}" onchange="updateFixedBillHeader('totalGross',this.value)"></div>
+        <div><span class="label">Total Claim Header</span><input class="input" style="padding:6px;font-size:12px;" value="${escHtml(h.totalClaim)}" onchange="updateFixedBillHeader('totalClaim',this.value)"></div>
+      </div>
+      <div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px;">Bill Category Columns (Gross / % Header / Claim Header / Default %)</div>
+      ${cols.map((c, i) => `
+        <div class="bill-col-item">
+          <input class="input" style="padding:6px;font-size:12px;" value="${escHtml(c.grossName)}" placeholder="Gross header" onchange="updateBillColField(${i},'grossName',this.value)">
+          <input class="input" style="padding:6px;font-size:12px;" value="${escHtml(c.pctName)}" placeholder="Claim % header" onchange="updateBillColField(${i},'pctName',this.value)">
+          <input class="input" style="padding:6px;font-size:12px;" value="${escHtml(c.claimName)}" placeholder="Claim header" onchange="updateBillColField(${i},'claimName',this.value)">
+          <input class="input" type="number" step="0.01" style="padding:6px;font-size:12px;" value="${escHtml(c.defaultPct)}" placeholder="%" title="Default Claim %" onchange="updateBillColField(${i},'defaultPct',this.value)">
+          <button class="btn sm danger" type="button" onclick="deleteBillColumn(${i})">🗑️ Delete</button>
+        </div>
+      `).join("")}
+      <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);display:flex;gap:6px;flex-wrap:wrap;align-items:flex-end;">
+        <div style="flex:1;min-width:150px;">
+          <span class="label">New Column Name (e.g. Insurance)</span>
+          <input id="newBillColName" class="input" style="padding:6px;font-size:12px;" placeholder="e.g. Insurance">
+        </div>
+        <div style="width:95px;">
+          <span class="label">Default %</span>
+          <input id="newBillColPct" type="number" step="0.01" class="input" style="padding:6px;font-size:12px;" value="15">
+        </div>
+        <button class="btn sm" type="button" onclick="addBillColumn()">+ Add Column</button>
+      </div>
+    `;
+  }
+
+  window.updateFixedBillHeader = function(field, val) {
+    const trimmed = String(val || "").trim();
+    if (!trimmed) return;
+    const h = getBillHeaders();
+    h[field] = trimmed;
+    saveBillHeaders(h);
+    renderMonthlyBills();
+  };
+
+  window.updateBillColField = function(idx, field, val) {
+    const cols = loadStore("ch_bill_cols", JSON.parse(JSON.stringify(DEFAULT_BILL_COLS)));
+    if (!cols[idx]) return;
+    if (field === "defaultPct") {
+      cols[idx].defaultPct = val === "" ? 0 : Number(val);
+    } else {
+      const trimmed = String(val || "").trim();
+      if (!trimmed) return;
+      cols[idx][field] = trimmed;
+    }
+    if (saveStore("ch_bill_cols", cols)) renderMonthlyBills();
+  };
+
+  window.addBillColumn = function() {
+    const name = ($("newBillColName").value || "").trim();
+    if (!name) { alert("Enter a name for the new column"); return; }
+    const pct = parseFloat($("newBillColPct").value);
+    const defaultPct = isNaN(pct) ? 0 : pct;
+    const cols = loadStore("ch_bill_cols", JSON.parse(JSON.stringify(DEFAULT_BILL_COLS)));
+    const id = "c_" + Date.now().toString(36);
+    cols.push({
+      id,
+      grossName: name + " Gross",
+      pctName: "Claim %",
+      claimName: name + " Claim",
+      defaultPct
+    });
+    const rows = getMonthlyBills();
+    rows.forEach(r => { r[id + "Gross"] = null; r[id + "Pct"] = defaultPct; });
+    saveStore("ch_monthly_bills", rows);
+    if (saveStore("ch_bill_cols", cols)) {
+      $("newBillColName").value = "";
+      renderBillColManager();
+      renderMonthlyBills();
+    }
+  };
+
+  window.deleteBillColumn = function(idx) {
+    const cols = loadStore("ch_bill_cols", JSON.parse(JSON.stringify(DEFAULT_BILL_COLS)));
+    if (cols.length <= 1) { alert("At least 1 bill column must remain."); return; }
+    const target = cols[idx];
+    if (!target || !confirm(`Delete column "${target.grossName}" and its Claim column?`)) return;
+    cols.splice(idx, 1);
+    if (saveStore("ch_bill_cols", cols)) {
+      renderBillColManager();
+      renderMonthlyBills();
+    }
+  };
+
+  function renderMonthlyBills() {
+    const BILL_COLS = getBillCols();
+    const h = getBillHeaders();
+    const rows = getMonthlyBills();
+    const thead = $("monthlyBillHead");
+    const tbody = $("monthlyBillBody");
+    if (!tbody || !thead) return;
+
+    thead.innerHTML = `<tr>
+      <th class="bill-th-edit" title="Click to rename" onclick="renameBillHeader('fixed',-1,'month')">${escHtml(h.month)} ✏️</th>
+      <th class="bill-th-edit" title="Click to rename" onclick="renameBillHeader('fixed',-1,'fy')">${escHtml(h.fy)} ✏️</th>
+      ${BILL_COLS.map((c, ci) => `
+        <th class="bill-th-edit" title="Click to rename" onclick="renameBillHeader('col',${ci},'grossName')">${escHtml(c.grossName)} ✏️</th>
+        <th class="bill-th-edit" title="Click to rename" onclick="renameBillHeader('col',${ci},'pctName')">${escHtml(c.pctName)} ✏️</th>
+        <th class="bill-th-edit" title="Click to rename" onclick="renameBillHeader('col',${ci},'claimName')">${escHtml(c.claimName)} ✏️</th>
+      `).join("")}
+      <th class="bill-th-edit" title="Click to rename" onclick="renameBillHeader('fixed',-1,'totalGross')">${escHtml(h.totalGross)} ✏️</th>
+      <th class="bill-th-edit" title="Click to rename" onclick="renameBillHeader('fixed',-1,'totalClaim')">${escHtml(h.totalClaim)} ✏️</th>
+    </tr>`;
+
+    const totalColsCount = 4 + BILL_COLS.length * 3;
     const groups = [];
     const groupMap = {};
     rows.forEach((r, idx) => {
@@ -2731,7 +2928,7 @@
       const s = { gross: {}, claim: {}, totalGross: 0, totalClaim: 0 };
       BILL_COLS.forEach(c => { s.gross[c.gross] = 0; s.claim[c.gross] = 0; });
       items.forEach(({ row }) => {
-        const calc = calcBillRow(row);
+        const calc = calcBillRow(row, BILL_COLS);
         BILL_COLS.forEach(c => {
           const g = row[c.gross];
           if (g !== null && g !== undefined && g !== "" && !isNaN(Number(g))) s.gross[c.gross] += Number(g);
@@ -2749,9 +2946,9 @@
     let activeMonths = 0;
 
     groups.forEach(g => {
-      htmlRows += `<tr class="bill-sec-row"><td colspan="22">${escHtml(fyBanner(g.fy, g.items))}</td></tr>`;
+      htmlRows += `<tr class="bill-sec-row"><td colspan="${totalColsCount}">${escHtml(fyBanner(g.fy, g.items))}</td></tr>`;
       g.items.forEach(({ row, idx }) => {
-        const calc = calcBillRow(row);
+        const calc = calcBillRow(row, BILL_COLS);
         if (calc.totalClaim !== null && calc.totalClaim > 0) activeMonths++;
         htmlRows += `<tr data-bill-idx="${idx}">
           <td>${escHtml(formatMonthLabel(row.ym))}</td>
@@ -2759,15 +2956,15 @@
           ${BILL_COLS.map(c => {
             const gVal = row[c.gross] !== null && row[c.gross] !== undefined ? row[c.gross] : "";
             const pVal = row[c.pct] !== null && row[c.pct] !== undefined ? row[c.pct] : "";
-            const clVal = calc.claims[c.gross];
+            const clVal = fmtOptInput(calc.claims[c.gross]);
             return `
               <td><input class="bill-inp" type="number" step="0.01" placeholder="—" value="${escHtml(gVal)}" oninput="onBillInput(${idx},'${c.gross}',this.value)" onchange="commitBillChanges()"></td>
               <td><input class="bill-inp pct" type="number" step="0.01" placeholder="—" value="${escHtml(pVal)}" oninput="onBillInput(${idx},'${c.pct}',this.value)" onchange="commitBillChanges()">%</td>
-              <td class="bill-calc" id="bcl_${idx}_${c.gross}">${fmtOptMoney(clVal)}</td>
+              <td><input class="bill-inp bill-calc" id="bcl_${idx}_${c.gross}" type="number" step="0.01" placeholder="—" value="${escHtml(clVal)}" oninput="onBillInput(${idx},'${c.ov}',this.value)" onchange="commitBillChanges()"></td>
             `;
           }).join("")}
-          <td class="bill-calc" id="btg_${idx}">${fmtOptMoney(calc.totalGross)}</td>
-          <td class="bill-tot-col" id="btc_${idx}">${fmtOptMoney(calc.totalClaim)}</td>
+          <td><input class="bill-inp bill-calc" id="btg_${idx}" type="number" step="0.01" placeholder="—" value="${escHtml(fmtOptInput(calc.totalGross))}" oninput="onBillInput(${idx},'totalGrossOv',this.value)" onchange="commitBillChanges()"></td>
+          <td><input class="bill-inp bill-tot-col" id="btc_${idx}" type="number" step="0.01" placeholder="—" value="${escHtml(fmtOptInput(calc.totalClaim))}" oninput="onBillInput(${idx},'totalClaimOv',this.value)" onchange="commitBillChanges()"></td>
         </tr>`;
       });
 
@@ -2818,21 +3015,35 @@
   }
 
   window.onBillInput = function(idx, field, val) {
+    const BILL_COLS = getBillCols();
     const rows = getMonthlyBills();
     if (!rows[idx]) return;
     rows[idx][field] = val === "" ? null : Number(val);
+
+    BILL_COLS.forEach(c => {
+      if (field === c.gross || field === c.pct) rows[idx][c.ov] = null;
+    });
+    if (field !== "totalGrossOv" && field !== "totalClaimOv") {
+      if (BILL_COLS.some(c => field === c.gross)) rows[idx].totalGrossOv = null;
+      rows[idx].totalClaimOv = null;
+    }
+
     try { localStorage.setItem("ch_monthly_bills", JSON.stringify(rows)); } catch (e) {}
 
-    // Update row cells in-place without losing focus
-    const calc = calcBillRow(rows[idx]);
+    const calc = calcBillRow(rows[idx], BILL_COLS);
     BILL_COLS.forEach(c => {
-      const el = $("bcl_" + idx + "_" + c.gross);
-      if (el) el.textContent = fmtOptMoney(calc.claims[c.gross]);
+      if (field !== c.ov) {
+        const el = $("bcl_" + idx + "_" + c.gross);
+        if (el) el.value = fmtOptInput(calc.claims[c.gross]);
+      }
     });
-    const tgEl = $("btg_" + idx); if (tgEl) tgEl.textContent = fmtOptMoney(calc.totalGross);
-    const tcEl = $("btc_" + idx); if (tcEl) tcEl.textContent = fmtOptMoney(calc.totalClaim);
+    if (field !== "totalGrossOv") {
+      const tgEl = $("btg_" + idx); if (tgEl) tgEl.value = fmtOptInput(calc.totalGross);
+    }
+    if (field !== "totalClaimOv") {
+      const tcEl = $("btc_" + idx); if (tcEl) tcEl.value = fmtOptInput(calc.totalClaim);
+    }
 
-    // Update subtotals, grand totals, and KPI cards
     const groups = {};
     let activeMonths = 0;
     rows.forEach(r => {
@@ -2847,7 +3058,7 @@
       const sub = { gross: {}, claim: {}, totalGross: 0, totalClaim: 0 };
       BILL_COLS.forEach(c => { sub.gross[c.gross] = 0; sub.claim[c.gross] = 0; });
       groups[fy].forEach(r => {
-        const cRow = calcBillRow(r);
+        const cRow = calcBillRow(r, BILL_COLS);
         if (cRow.totalClaim !== null && cRow.totalClaim > 0) activeMonths++;
         BILL_COLS.forEach(c => {
           const g = r[c.gross];
@@ -2877,8 +3088,8 @@
     if ($("bgrandtg")) $("bgrandtg").textContent = money(grand.totalGross);
     if ($("bgrandtc")) $("bgrandtc").textContent = money(grand.totalClaim);
 
-    const fy1Sum = groups["FY2026-27"] ? groups["FY2026-27"].reduce((a, r) => a + (calcBillRow(r).totalClaim || 0), 0) : 0;
-    const fy2Sum = groups["FY2027-28"] ? groups["FY2027-28"].reduce((a, r) => a + (calcBillRow(r).totalClaim || 0), 0) : 0;
+    const fy1Sum = groups["FY2026-27"] ? groups["FY2026-27"].reduce((a, r) => a + (calcBillRow(r, BILL_COLS).totalClaim || 0), 0) : 0;
+    const fy2Sum = groups["FY2027-28"] ? groups["FY2027-28"].reduce((a, r) => a + (calcBillRow(r, BILL_COLS).totalClaim || 0), 0) : 0;
     const avg = activeMonths > 0 ? grand.totalClaim / activeMonths : 0;
     if ($("billKpiTotal")) $("billKpiTotal").textContent = money(grand.totalClaim);
     if ($("billKpiFy1")) $("billKpiFy1").textContent = money(fy1Sum);
@@ -2892,35 +3103,43 @@
   };
 
   window.addNextBillMonth = function() {
+    const BILL_COLS = getBillCols();
     const rows = getMonthlyBills();
-    const last = rows[rows.length - 1] || { ym: "2028-03", mortgagePct: 15.0, tararuaPct: 15.0, horizonPct: 15.0, powerPct: 20.0, broadbandPct: 30.0, otherPct: 0 };
+    const last = rows[rows.length - 1] || { ym: "2028-03" };
     const [y, m] = String(last.ym).split("-").map(Number);
     const nextDate = new Date(Date.UTC(y, m, 1));
     const nextYm = `${nextDate.getUTCFullYear()}-${String(nextDate.getUTCMonth() + 1).padStart(2, "0")}`;
-    rows.push({
-      ym: nextYm,
-      fy: fyFromYm(nextYm),
-      mortgageGross: null, mortgagePct: last.mortgagePct ?? 15.0,
-      tararuaGross: null, tararuaPct: last.tararuaPct ?? 15.0,
-      horizonGross: null, horizonPct: last.horizonPct ?? 15.0,
-      powerGross: null, powerPct: last.powerPct ?? 20.0,
-      broadbandGross: null, broadbandPct: last.broadbandPct ?? 30.0,
-      otherGross: null, otherPct: last.otherPct ?? 0
+    const newRow = { ym: nextYm, fy: fyFromYm(nextYm) };
+    BILL_COLS.forEach(c => {
+      newRow[c.gross] = null;
+      newRow[c.pct] = last[c.pct] !== undefined && last[c.pct] !== null ? last[c.pct] : c.defaultPct;
     });
+    rows.push(newRow);
     if (saveStore("ch_monthly_bills", rows)) renderMonthlyBills();
   };
 
   window.resetMonthlyBillsDefaults = function() {
-    if (!confirm("Reset Monthly Bill Tracker back to the original Google Sheet defaults?")) return;
+    if (!confirm("Reset Monthly Bill Tracker data and columns back to the original Google Sheet defaults?")) return;
     const rows = JSON.parse(JSON.stringify(DEFAULT_MONTHLY_BILLS));
-    if (saveStore("ch_monthly_bills", rows)) renderMonthlyBills();
+    const cols = JSON.parse(JSON.stringify(DEFAULT_BILL_COLS));
+    saveBillHeaders({ ...DEFAULT_BILL_HEADERS });
+    saveStore("ch_bill_cols", cols);
+    if (saveStore("ch_monthly_bills", rows)) {
+      if ($("billColManager") && $("billColManager").style.display !== "none") renderBillColManager();
+      renderMonthlyBills();
+    }
   };
 
   window.exportMonthlyBillsCSV = function() {
+    const BILL_COLS = getBillCols();
+    const h = getBillHeaders();
     const rows = getMonthlyBills();
-    let csv = "Calendar Month,Tax Year,Mortgage Gross,Claim %,Mortgage Claim,Tararua rates,Claim %,Tararua rates Claim,Horizon rates,Claim %,Horizon Claim,Power Gross,Claim %,Power Claim,Broadband Gross,Claim %,Broadband Claim,Other Bills Gross,Claim %,Other Claim,Total Gross Bills,Total Business Claim\n";
+    const hdr = [h.month, h.fy];
+    BILL_COLS.forEach(c => hdr.push(c.grossName, c.pctName, c.claimName));
+    hdr.push(h.totalGross, h.totalClaim);
+    let csv = hdr.map(csvCell).join(",") + "\n";
     rows.forEach(r => {
-      const calc = calcBillRow(r);
+      const calc = calcBillRow(r, BILL_COLS);
       const cols = [formatMonthLabel(r.ym), r.fy || fyFromYm(r.ym)];
       BILL_COLS.forEach(c => {
         cols.push(r[c.gross] !== null && r[c.gross] !== undefined ? Number(r[c.gross]).toFixed(2) : "");
@@ -3710,6 +3929,7 @@
         if (Array.isArray(data.fleet)) saveStore("ch_fleet", data.fleet);
         if (Array.isArray(data.loans)) saveStore("ch_loans", data.loans);
         if (Array.isArray(data.monthlyBills)) saveStore("ch_monthly_bills", data.monthlyBills);
+        if (Array.isArray(data.billCols)) saveStore("ch_bill_cols", data.billCols);
         $("cloudWelcomeModal").classList.remove("open");
         applySettingsUI();
         refreshDatalists();
@@ -3745,12 +3965,13 @@
       kmlogs: loadStore("ch_kmlogs", []),
       fleet: loadStore("ch_fleet", DEFAULT_EQUIPMENT),
       loans: loadStore("ch_loans", []),
-      monthlyBills: loadStore("ch_monthly_bills", DEFAULT_MONTHLY_BILLS)
+      monthlyBills: loadStore("ch_monthly_bills", DEFAULT_MONTHLY_BILLS),
+      billCols: loadStore("ch_bill_cols", DEFAULT_BILL_COLS)
     };
   }
 
   function applySnapshot(d) {
-    const map = { settings: "ch_settings", invoices: "ch_invoices", purchases: "ch_purchases", expenses: "ch_expenses", kmlogs: "ch_kmlogs", fleet: "ch_fleet", loans: "ch_loans", monthlyBills: "ch_monthly_bills" };
+    const map = { settings: "ch_settings", invoices: "ch_invoices", purchases: "ch_purchases", expenses: "ch_expenses", kmlogs: "ch_kmlogs", fleet: "ch_fleet", loans: "ch_loans", monthlyBills: "ch_monthly_bills", billCols: "ch_bill_cols" };
     Object.keys(map).forEach(function(k) {
       if (d[k] !== undefined && d[k] !== null) {
         try { localStorage.setItem(map[k], JSON.stringify(d[k])); }
