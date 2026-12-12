@@ -68,7 +68,7 @@ async function kvList(env, prefix) {
 
 /* ---------- data helpers ---------- */
 const DATA_FILE = "data/current.json";
-const COLLECTIONS = ["invoices", "purchases", "expenses", "kmlogs", "loans", "monthlyBills"];
+const COLLECTIONS = ["invoices", "purchases", "expenses", "kmlogs", "loans", "monthlyBills", "billCols"];
 const recordCount = (d) => COLLECTIONS.reduce((n, k) => n + (Array.isArray(d && d[k]) ? d[k].length : 0), 0);
 function validSnapshot(d) {
   if (!d || typeof d !== "object" || Array.isArray(d)) return false;
